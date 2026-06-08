@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEA PSC — Digital Platform One-Pager v2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  :root {
+    --blue:#003DA5; --blue-light:#EFF6FF; --accent:#00A3E0;
+    --text:#1E293B; --text-light:#64748B; --border:#E2E8F0;
+    --green:#10B981; --gold:#F2A900; --red:#EF4444;
+    --orange:#F59E0B; --purple:#7C3AED;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);padding:0;}
+  .page{max-width:960px;margin:0 auto;padding:28px 40px;}
+
+  /* Header */
+  .header{border-bottom:3px solid var(--blue);padding-bottom:12px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .header h1{font-size:18px;font-weight:800;color:var(--blue);}
+  .header .sub{font-size:11px;color:var(--text-light);margin-top:3px;}
+  .header .meta{font-size:10px;color:var(--text-light);text-align:right;}
+  .header .badge{display:inline-block;background:var(--blue);color:#fff;font-size:8px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:0.5px;text-transform:uppercase;margin-top:4px;}
+
+  /* Section */
+  .section{margin-bottom:18px;}
+  .section-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:7px;}
+  .section-num{width:20px;height:20px;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.3px;}
+
+  /* Problem flow */
+  .flow-container{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;}
+  .flow-box{padding:10px 16px;border-radius:8px;text-align:center;min-width:100px;}
+  .flow-box .fb-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .flow-box .fb-value{font-size:12px;font-weight:800;margin-top:2px;}
+  .flow-arrow{font-size:16px;color:var(--text-light);}
+
+  /* Case study cards */
+  .case-grid{display:flex;gap:14px;margin-top:6px;}
+  .case-card{flex:1;border-radius:10px;padding:14px;position:relative;overflow:hidden;}
+  .case-card.snd{background:linear-gradient(135deg,rgba(0,61,165,0.06),rgba(0,61,165,0.02));border:1.5px solid rgba(0,61,165,0.2);}
+  .case-card.qt{background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(16,185,129,0.02));border:1.5px solid rgba(16,185,129,0.2);}
+  .case-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:6px;}
+  .case-card.snd .case-badge{background:var(--blue);}
+  .case-card.qt .case-badge{background:var(--green);}
+  .case-card h4{font-size:12px;font-weight:700;margin-bottom:4px;}
+  .case-card .case-desc{font-size:10px;color:var(--text-light);line-height:1.5;margin-bottom:8px;}
+  .case-stat{display:flex;gap:8px;flex-wrap:wrap;}
+  .case-stat .stat{background:white;border-radius:6px;padding:5px 8px;border:1px solid var(--border);}
+  .case-stat .stat .s-val{font-size:12px;font-weight:800;color:var(--blue);}
+  .case-stat .stat .s-lbl{font-size:7px;color:var(--text-light);text-transform:uppercase;letter-spacing:0.3px;}
+  .case-card.qt .case-stat .stat .s-val{color:#059669;}
+  .case-note{font-size:9px;color:var(--text-light);margin-top:8px;padding-top:6px;border-top:1px solid var(--border);line-height:1.5;}
+
+  /* Risk grid */
+  .risk-grid{display:flex;gap:14px;margin-top:6px;}
+  .risk-col{flex:1;padding:14px;border-radius:10px;}
+  .risk-col.gov{background:linear-gradient(135deg,rgba(239,68,68,0.06),rgba(239,68,68,0.02));border:1.5px solid rgba(239,68,68,0.25);}
+  .risk-col.cost{background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(245,158,11,0.02));border:1.5px solid rgba(245,158,11,0.25);}
+  .risk-icon{font-size:18px;margin-bottom:4px;}
+  .risk-col h4{font-size:11px;font-weight:700;margin-bottom:6px;}
+  .risk-col.gov h4{color:#DC2626;}
+  .risk-col.cost h4{color:#B45309;}
+  .risk-col ul{list-style:none;padding:0;margin:0;}
+  .risk-col ul li{font-size:10px;color:var(--text-light);line-height:1.6;padding:3px 0 3px 14px;position:relative;}
+  .risk-col ul li::before{content:'\2022';position:absolute;left:2px;font-weight:700;}
+  .risk-col.gov ul li::before{color:var(--red);}
+  .risk-col.cost ul li::before{color:var(--orange);}
+
+  /* Proposal / Option cards */
+  .prop-intro{font-size:10px;color:var(--text-light);line-height:1.6;margin:6px 0 10px;}
+  .prop-confirmed{background:#D1FAE5;border:1.5px solid var(--green);border-radius:8px;padding:10px 14px;margin-bottom:12px;}
+  .prop-confirmed p{font-size:10px;line-height:1.6;}
+  .prop-confirmed .conf-badge{display:inline-block;background:var(--green);color:#fff;font-size:7px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+  .option-grid{display:flex;gap:14px;margin-top:8px;}
+  .option-card{flex:1;border-radius:10px;padding:14px;position:relative;}
+  .option-card.o1{background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:2px solid rgba(124,58,237,0.25);}
+  .option-card.o2{background:linear-gradient(135deg,rgba(0,163,224,0.06),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);}
+  .option-badge{display:inline-block;padding:3px 10px;border-radius:5px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:6px;}
+  .option-card.o1 .option-badge{background:var(--purple);}
+  .option-card.o2 .option-badge{background:var(--accent);}
+  .option-card h4{font-size:11px;font-weight:700;margin-bottom:3px;}
+  .option-card .option-sub{font-size:9px;color:var(--text-light);font-style:italic;margin-bottom:8px;}
+  .option-step{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+  .step-num{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0;}
+  .option-card.o1 .step-num{background:var(--purple);}
+  .option-card.o2 .step-num{background:var(--accent);}
+  .step-text{font-size:9px;line-height:1.4;color:var(--text);}
+  .option-bottom{margin-top:8px;padding:6px 8px;border-radius:5px;font-size:9px;font-weight:600;text-align:center;}
+  .option-card.o1 .option-bottom{background:rgba(124,58,237,0.08);color:#5B21B6;}
+  .option-card.o2 .option-bottom{background:rgba(0,163,224,0.08);color:#0369A1;}
+
+  /* R&R */
+  .rr-grid{display:flex;gap:14px;margin-top:8px;}
+  .rr-col{flex:1;padding:12px;border-radius:10px;}
+  .rr-col.ps{background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(16,185,129,0.02));border:2px solid rgba(16,185,129,0.25);}
+  .rr-col.it{background:linear-gradient(135deg,rgba(0,163,224,0.07),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);}
+  .rr-header{display:inline-block;padding:3px 10px;border-radius:5px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:6px;}
+  .rr-col.ps .rr-header{background:var(--green);}
+  .rr-col.it .rr-header{background:var(--accent);}
+  .rr-col h4{font-size:11px;font-weight:700;margin-bottom:2px;}
+  .rr-col .rr-sub{font-size:9px;color:var(--text-light);margin-bottom:6px;font-style:italic;}
+  .rr-item{background:white;border-radius:6px;padding:5px 8px;margin-bottom:4px;}
+  .rr-item p.rr-title{font-size:9px;font-weight:700;margin-bottom:1px;}
+  .rr-col.ps .rr-item{border:1px solid #D1FAE5;}
+  .rr-col.ps .rr-item .rr-title{color:#059669;}
+  .rr-col.it .rr-item{border:1px solid #BAE6FD;}
+  .rr-col.it .rr-item .rr-title{color:#0284C7;}
+  .rr-item p.rr-desc{font-size:8px;color:var(--text-light);line-height:1.4;}
+
+  /* Footer */
+  .footer{margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:9px;color:var(--text-light);text-align:center;line-height:1.6;}
+
+  @media print{.page{padding:18px 26px;max-width:100%;} .section{margin-bottom:14px;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>MEA PSC — App Deployment Platform</h1>
+      <p class="sub">Updated proposal following IT alignment discussion</p>
+      <div class="badge">Confirmed with IT Director — OSS — AMA Planning</div>
+    </div>
+    <div class="meta">MEA Product Supply Center<br>May 2026 &middot; v2</div>
+  </div>
+
+  <!-- ═══════════ 1. THE PROBLEM ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <span class="section-title">The Problem</span>
+    </div>
+    <div class="flow-container">
+      <div class="flow-box" style="background:#FEE2E2;border:2px solid var(--red);">
+        <div class="fb-label" style="color:#DC2626;">High Development Cost</div>
+        <div class="fb-value" style="color:#991B1B;">Each App Needs<br><span style="font-size:10px;font-weight:600;">Its Own Infra, Security,<br>CI/CD &amp; Approvals</span></div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box" style="background:#FEF3C7;border:2px solid var(--orange);">
+        <div class="fb-label" style="color:#92400E;">Ungoverned Solutions</div>
+        <div class="fb-value" style="color:#78350F;">Apps Run on<br><span style="font-size:10px;font-weight:600;">Personal Laptops<br>No IT Oversight</span></div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box" style="background:#DBEAFE;border:2px dashed #3B82F6;">
+        <div class="fb-label" style="color:#1D4ED8;">What We Need</div>
+        <div class="fb-value" style="color:#1E3A5F;">Shared Platform<br><span style="font-size:10px;font-weight:600;">Set Up Once,<br>Every App Inherits</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:10px;color:var(--text-light);margin-top:4px;">PS teams are building valuable apps, but the publish process is so costly and long that most solutions stay ungoverned on local machines — creating data, security, and continuity risks.</p>
+  </div>
+
+  <!-- ═══════════ 2. USE CASES ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <span class="section-title">Use Cases — Proven Value</span>
+    </div>
+    <div class="case-grid">
+      <!-- SND Case Study -->
+      <div class="case-card snd">
+        <div class="case-badge">Case Study 1</div>
+        <h4>Supply Network Design (SND)</h4>
+        <p class="case-desc">Network optimization tool built by PS to model sourcing scenarios, simulate lane shifts, and quantify freight savings across the MEA supply network. Used by planners to make data-driven decisions on where to source and how to route.</p>
+        <div class="case-stat">
+          <div class="stat"><div class="s-val">Network</div><div class="s-lbl">Scope</div></div>
+          <div class="stat"><div class="s-val">Scenario Sim</div><div class="s-lbl">Capability</div></div>
+          <div class="stat"><div class="s-val">Freight $</div><div class="s-lbl">Impact Area</div></div>
+        </div>
+        <p class="case-note"><strong>Status:</strong> Running on a personal laptop. No backup, no access control, no audit trail. If the developer leaves, the tool is lost.</p>
+      </div>
+      <!-- Quality Tracker Case Study -->
+      <div class="case-card qt">
+        <div class="case-badge">Case Study 2</div>
+        <h4>Quality Tracker</h4>
+        <p class="case-desc">Real-time quality incident tracking and escalation app built by PS to replace manual spreadsheets. Captures defects, links root causes, tracks CAPA actions, and provides dashboards for quality leadership reviews.</p>
+        <div class="case-stat">
+          <div class="stat"><div class="s-val">Real-Time</div><div class="s-lbl">Tracking</div></div>
+          <div class="stat"><div class="s-val">CAPA</div><div class="s-lbl">Workflow</div></div>
+          <div class="stat"><div class="s-val">Quality</div><div class="s-lbl">Impact Area</div></div>
+        </div>
+        <p class="case-note"><strong>Status:</strong> Running locally with no governance. Data sits on one machine. No IT visibility on data handling or security compliance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 3. RISKS ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <span class="section-title">Risks of Doing Nothing</span>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-col gov">
+        <div class="risk-icon">&#128737;</div>
+        <h4>Governance Risks</h4>
+        <ul>
+          <li>Apps handling sensitive data with <strong>no access control</strong> — anyone with the laptop can see everything</li>
+          <li><strong>No audit trail</strong> — if a data breach occurs, there is no log of who accessed what</li>
+          <li>Apps <strong>lost when employees leave</strong> — no source control, no handover, no documentation</li>
+          <li><strong>Shadow IT proliferation</strong> — PS teams build more ungoverned tools as demand grows</li>
+          <li>Non-compliance with <strong>P&amp;G data policies</strong> — potential audit findings</li>
+        </ul>
+      </div>
+      <div class="risk-col cost">
+        <div class="risk-icon">&#128176;</div>
+        <h4>Cost Risks</h4>
+        <ul>
+          <li><strong>Duplicate infrastructure spend</strong> — every app requests its own compute, storage, and security setup</li>
+          <li><strong>Rework cost</strong> — apps rebuilt from scratch when original developer leaves or laptop breaks</li>
+          <li>IT team spends time on <strong>one-off deployments</strong> instead of scalable solutions</li>
+          <li><strong>No visibility into total spend</strong> — costs hidden across BU budgets with no central tracking</li>
+          <li>Opportunity cost — valuable PS innovations <strong>never reach production</strong> due to publish friction</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 4. PROPOSAL ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <span class="section-title">Proposal — IT &amp; PS Requirements</span>
+    </div>
+
+    <!-- Confirmation banner -->
+    <div class="prop-confirmed">
+      <div class="conf-badge">&#10003; Confirmed</div>
+      <p><strong>IT Director (OSS — AMA Planning) has confirmed</strong> the requirement we designed: <strong>2 IT people</strong> with Data Engineering, DevOps, and Product Management skills to own the platform. Both funding options below are acceptable. PS side requirements remain unchanged.</p>
+    </div>
+
+    <p class="prop-intro"><strong>Bottom line:</strong> We need <strong>2 dedicated IT resources</strong> to build and operate the shared platform, plus the existing PS Digital Accelerator team to drive governance, training, and business value. Two decisions need to be made: <strong>how we fund</strong> the resources and <strong>how we source</strong> them.</p>
+
+    <!-- FUNDING OPTIONS -->
+    <p style="font-size:10px;font-weight:700;color:var(--blue);margin:10px 0 4px;text-transform:uppercase;letter-spacing:0.3px;">A. Funding Options</p>
+    <div class="option-grid">
+      <div class="option-card o1">
+        <div class="option-badge">Funding Option 1 — PSIF</div>
+        <h4>PSIF Fund (Arun)</h4>
+        <p class="option-sub">$350M fund for unattended planning — allocate a portion</p>
+        <div class="option-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Build a 2-year project pipeline</strong> — map all planned apps, BU owners, and projected value</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Create a master plan</strong> with timeline, milestones, and total value proposition</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Submit to Arun for PSIF allocation</strong> — funding covers the 2 IT resources + platform compute</div>
+        </div>
+        <div class="option-bottom">Requires: 2-Year Master Plan + Value Pipeline &rarr; PSIF Approval</div>
+      </div>
+      <div class="option-card o2">
+        <div class="option-badge">Funding Option 2 — Shared Cost Center</div>
+        <h4>Central BU Funding</h4>
+        <p class="option-sub">BUs that use the platform contribute proportionally</p>
+        <div class="option-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Set up a shared cost center</strong> — participating BUs agree on cost-sharing model</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Annual funding</strong> — covers the 2 IT resources + ~$20K/yr platform compute</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Usage-based allocation</strong> — each BU pays proportionally based on apps deployed</div>
+        </div>
+        <div class="option-bottom">Requires: BU Alignment + Cost Center Setup</div>
+      </div>
+    </div>
+
+    <!-- IT RESOURCING OPTIONS -->
+    <p style="font-size:10px;font-weight:700;color:var(--blue);margin:14px 0 4px;text-transform:uppercase;letter-spacing:0.3px;">B. IT Resourcing Options</p>
+    <div class="option-grid">
+      <div class="option-card" style="background:linear-gradient(135deg,rgba(0,163,224,0.06),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);">
+        <div class="option-badge" style="background:var(--accent);">IT Option 1 — Hire</div>
+        <h4>2 Full-Time P&amp;G Employees</h4>
+        <p class="option-sub">Dedicated headcount embedded in the platform team</p>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--accent);">&#10003;</div>
+          <div class="step-text"><strong>Data Engineer</strong> — pipelines, Databricks integration, data platform management</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--accent);">&#10003;</div>
+          <div class="step-text"><strong>DevOps / Product Manager</strong> — CI/CD, container orchestration, release management, security</div>
+        </div>
+        <div class="option-bottom" style="background:rgba(0,163,224,0.08);color:#0369A1;">Long-term continuity &middot; Full P&amp;G alignment &middot; Knowledge stays in-house</div>
+      </div>
+      <div class="option-card" style="background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:2px solid rgba(124,58,237,0.25);">
+        <div class="option-badge" style="background:var(--purple);">IT Option 2 — AI Factory</div>
+        <h4>2 Consultants from AI Factory</h4>
+        <p class="option-sub">External resources with existing platform expertise</p>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--purple);">&#10003;</div>
+          <div class="step-text"><strong>Data Engineer</strong> — same scope, sourced from AI Factory consultant pool</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--purple);">&#10003;</div>
+          <div class="step-text"><strong>DevOps / Product Manager</strong> — same scope, leverages AI Factory's existing patterns &amp; tooling</div>
+        </div>
+        <div class="option-bottom" style="background:rgba(124,58,237,0.08);color:#5B21B6;">Faster ramp-up &middot; Proven playbook</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 5. ROLES & RESPONSIBILITIES ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <span class="section-title">Roles &amp; Responsibilities</span>
+    </div>
+    <div class="rr-grid">
+      <div class="rr-col ps">
+        <div class="rr-header">PS Side</div>
+        <h4>Digital Accelerator Team</h4>
+        <p class="rr-sub">Business value ownership — ensures every app delivers real impact</p>
+        <div class="rr-item">
+          <p class="rr-title">&#128176; Cost Monitoring &amp; Budget</p>
+          <p class="rr-desc">Track token consumption per app, set cost caps, monthly spend reviews, flag anomalies to leadership.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#127891; Training &amp; Best Practices</p>
+          <p class="rr-desc">Teach PS teams how to develop apps with AI tools. Run learning sessions, share templates &amp; starter kits.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128220; Governance &amp; Compliance</p>
+          <p class="rr-desc">Define which apps get published, enforce data policies, review security posture before deployment requests.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128200; Business Value &amp; Demand</p>
+          <p class="rr-desc">Prioritize app backlog by impact. Collect demand from BUs. Track usage metrics and value per app.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#129309; Stakeholder Updates</p>
+          <p class="rr-desc">Regular updates to leadership on platform health, adoption, and value delivered.</p>
+        </div>
+      </div>
+      <div class="rr-col it">
+        <div class="rr-header">IT Side — 2 FTEs</div>
+        <h4>Platform Engineers</h4>
+        <p class="rr-sub">Technical ownership — ensures everything runs, scales, and stays secure</p>
+        <div class="rr-item">
+          <p class="rr-title">&#9881; DevOps &amp; Infrastructure</p>
+          <p class="rr-desc">CI/CD pipelines, container orchestration, environment promotion (Dev &rarr; QA &rarr; Prod), uptime &amp; incident response.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128640; Product Management</p>
+          <p class="rr-desc">Deploy features, manage release cycles, version control, rollback. Coordinate with PS on feature requests.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128273; API &amp; System Integration</p>
+          <p class="rr-desc">Connect to Databricks, Power BI, SAP, Graph API. Manage secrets, certificates, and auth tokens securely.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128737; Security &amp; Access Control</p>
+          <p class="rr-desc">SSO config, RBAC policies, security reviews per app, audit logs, compliance evidence.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128218; Documentation &amp; Knowledge Base</p>
+          <p class="rr-desc">Platform docs, onboarding guides, troubleshooting runbooks for PS self-service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    IT requirement confirmed by IT Director (OSS — AMA Planning) &middot; Both funding options are viable &middot; Next step: decide Option 1 vs Option 2 and trigger accordingly.<br>
+    MEA Product Supply Center &middot; May 2026
+  </div>
+
+</div>
+</body>
+</html>

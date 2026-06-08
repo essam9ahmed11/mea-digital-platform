@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEA PSC — App Deployment Platform (IT Discussion)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  :root {
+    --blue:#003DA5; --blue-light:#EFF6FF; --accent:#00A3E0;
+    --text:#1E293B; --text-light:#64748B; --border:#E2E8F0;
+    --green:#10B981; --gold:#F2A900; --red:#EF4444;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);padding:0;}
+  .page{max-width:960px;margin:0 auto;padding:30px 40px;}
+
+  /* Header */
+  .header{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .header h1{font-size:19px;font-weight:800;color:var(--blue);}
+  .header .sub{font-size:11px;color:var(--text-light);margin-top:3px;}
+  .header .meta{font-size:10px;color:var(--text-light);text-align:right;}
+
+  /* Section */
+  .section{margin-bottom:22px;}
+  .section-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .section-num{width:21px;height:21px;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.3px;}
+
+  /* Problem flow */
+  .flow-container{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0;}
+  .flow-box{padding:10px 16px;border-radius:8px;text-align:center;min-width:100px;}
+  .flow-box.good{background:#D1FAE5;border:2px solid var(--green);}
+  .flow-box.bad{background:#FEE2E2;border:2px solid var(--red);}
+  .flow-box.target{background:#DBEAFE;border:2px solid #3B82F6;border-style:dashed;}
+  .flow-box .fb-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .flow-box.good .fb-label{color:#059669;}
+  .flow-box.bad .fb-label{color:#DC2626;}
+  .flow-box.target .fb-label{color:#1D4ED8;}
+  .flow-box .fb-value{font-size:13px;font-weight:800;margin-top:2px;}
+  .flow-box.good .fb-value{color:#065F46;}
+  .flow-box.bad .fb-value{color:#991B1B;}
+  .flow-box.target .fb-value{color:#1E3A5F;}
+  .flow-arrow{font-size:16px;color:var(--text-light);}
+
+  /* Diagram */
+  .compare{display:flex;gap:14px;margin-top:6px;}
+  .diagram-side{flex:1;}
+  .diagram-label{text-align:center;font-size:10px;font-weight:700;padding:6px;border-radius:6px;margin-bottom:10px;}
+  .app-lane{display:flex;align-items:center;gap:4px;margin-bottom:5px;}
+  .app-dot{width:52px;padding:4px 6px;border-radius:5px;font-size:8px;font-weight:600;text-align:center;flex-shrink:0;background:#DBEAFE;color:#1E40AF;}
+  .pipe-step{padding:3px 6px;border-radius:3px;font-size:7px;font-weight:600;text-align:center;flex-shrink:0;}
+  .pipe-arrow{font-size:8px;color:#94A3B8;flex-shrink:0;}
+  .platform-box{border:2px solid var(--green);border-radius:8px;padding:10px;margin:6px 0;background:rgba(16,185,129,0.04);}
+  .platform-box-header{text-align:center;font-size:9px;font-weight:700;color:var(--green);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+  .summary-bar{text-align:center;margin-top:8px;padding:6px;border-radius:5px;font-size:9px;font-weight:700;}
+
+  /* Understanding list */
+  .understanding-list{list-style:none;padding:0;background:#FAFBFC;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;}
+  .understanding-list li{font-size:11px;line-height:1.6;padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px;}
+  .understanding-list li:last-child{border-bottom:none;}
+  .li-icon{flex-shrink:0;width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;margin-top:1px;}
+
+  /* R&R */
+  .rr-grid{display:flex;gap:14px;margin-top:8px;}
+  .rr-col{flex:1;padding:14px;border-radius:10px;}
+  .rr-col.ps{background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(16,185,129,0.02));border:2px solid rgba(16,185,129,0.25);}
+  .rr-col.it{background:linear-gradient(135deg,rgba(0,163,224,0.07),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);}
+  .rr-header{display:inline-block;padding:3px 10px;border-radius:5px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:6px;}
+  .rr-col.ps .rr-header{background:var(--green);}
+  .rr-col.it .rr-header{background:var(--accent);}
+  .rr-col h4{font-size:11px;font-weight:700;margin-bottom:2px;}
+  .rr-col .rr-sub{font-size:9px;color:var(--text-light);margin-bottom:8px;font-style:italic;}
+  .rr-item{background:white;border-radius:6px;padding:6px 8px;margin-bottom:4px;}
+  .rr-item p.rr-title{font-size:9px;font-weight:700;margin-bottom:1px;}
+  .rr-col.ps .rr-item{border:1px solid #D1FAE5;}
+  .rr-col.ps .rr-item .rr-title{color:#059669;}
+  .rr-col.it .rr-item{border:1px solid #BAE6FD;}
+  .rr-col.it .rr-item .rr-title{color:#0284C7;}
+  .rr-item p.rr-desc{font-size:8px;color:var(--text-light);line-height:1.4;}
+
+  /* Footer */
+  .footer{margin-top:16px;padding-top:10px;border-top:1px solid var(--border);font-size:9px;color:var(--text-light);text-align:center;line-height:1.6;}
+
+  @media print{.page{padding:20px 28px;max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>MEA PSC — App Deployment Platform</h1>
+      <p class="sub">Discussion document for IT guidance</p>
+    </div>
+    <div class="meta">MEA Product Supply Center<br>May 2026</div>
+  </div>
+
+  <!-- 1. THE PROBLEM -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <span class="section-title">The Problem</span>
+    </div>
+    <div class="flow-container">
+      <div class="flow-box good">
+        <div class="fb-label">Building Apps</div>
+        <div class="fb-value">Easier &amp; Faster</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box bad">
+        <div class="fb-label">Publishing Each App</div>
+        <div class="fb-value">Long Process</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box" style="background:#FEF3C7;border:2px solid #F59E0B;">
+        <div class="fb-label" style="color:#92400E;">Result</div>
+        <div class="fb-value" style="color:#78350F;">Higher Cost<br><span style="font-size:10px;font-weight:600;">&amp; Apps on Personal Laptops<br>with No Governance</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:10px;color:var(--text-light);margin-top:4px;">Each app needs its own infra, security, CI/CD, and approvals — all individually. Meanwhile, apps that can't get published end up running ungoverned on laptops.</p>
+  </div>
+
+  <!-- 2. PROPOSED SOLUTION -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <span class="section-title">Proposed Solution — Shared Platform</span>
+    </div>
+    <div class="compare">
+      <!-- LEFT: Current -->
+      <div class="diagram-side">
+        <div class="diagram-label" style="background:#FEE2E2;color:#991B1B;">&#10006; Current: App-by-App</div>
+        <div class="app-lane">
+          <div class="app-dot">App 1</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004;</div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 2</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004;</div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 3</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004;</div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 4</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004;</div>
+        </div>
+        <div class="summary-bar" style="background:#FEE2E2;color:#991B1B;">Every step duplicated. Every cost repeated.</div>
+      </div>
+      <!-- RIGHT: Shared Platform -->
+      <div class="diagram-side">
+        <div class="diagram-label" style="background:#D1FAE5;color:#065F46;">&#10004; Proposed: Shared Platform</div>
+        <div class="platform-box">
+          <div class="platform-box-header">&#9881; Shared Platform (Set up once)</div>
+          <div style="display:flex;gap:4px;justify-content:center;">
+            <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra &#10004;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security &#10004;</div>
+            <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD &#10004;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Monitoring &#10004;</div>
+          </div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 1</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Check</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 2</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Check</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 3</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Check</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+        </div>
+        <div class="app-lane">
+          <div class="app-dot">App 4</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Check</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+        </div>
+        <div class="summary-bar" style="background:#D1FAE5;color:#065F46;">Platform set up once. Every app inherits everything.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. OUR UNDERSTANDING SO FAR -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <span class="section-title">Our Understanding So Far</span>
+    </div>
+    <ul class="understanding-list">
+      <li>
+        <div class="li-icon" style="background:var(--green);">&#10003;</div>
+        <div>
+          <strong>Done before in Oral Care.</strong> The Oral Care team deployed a similar shared platform through AI Factory. There is an existing pattern and precedent within P&G that we can learn from.
+        </div>
+      </li>
+      <li>
+        <div class="li-icon" style="background:var(--accent);">$</div>
+        <div>
+          <strong>Estimated computing cost: ~$20K/year.</strong> After benchmarking with the AI Factory team, they estimated platform computing costs at approximately $20K per year for the shared infrastructure.
+        </div>
+      </li>
+      <li>
+        <div class="li-icon" style="background:var(--blue);">&#9881;</div>
+        <div>
+          <strong>2 FTEs needed to operate.</strong> AI Factory recommended 2 dedicated resources with skills across Data Engineering, DevOps, and Product Management.
+        </div>
+      </li>
+    </ul>
+
+    <!-- R&R -->
+    <p style="font-size:10px;font-weight:700;color:var(--blue);margin:12px 0 4px;text-transform:uppercase;letter-spacing:0.3px;">Roles &amp; Responsibilities — Our Understanding</p>
+    <div class="rr-grid">
+      <div class="rr-col ps">
+        <div class="rr-header">PS Side</div>
+        <h4>Digital Accelerator Team</h4>
+        <p class="rr-sub">Business value ownership — ensures every app delivers real impact</p>
+        <div class="rr-item">
+          <p class="rr-title">&#128176; Cost Monitoring &amp; Budget</p>
+          <p class="rr-desc">Track token consumption per app, set cost caps, monthly spend reviews, flag anomalies to leadership.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#127891; Training &amp; Best Practices</p>
+          <p class="rr-desc">Teach PS teams how to develop apps with AI tools. Run learning sessions, share templates &amp; starter kits.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128220; Governance &amp; Compliance</p>
+          <p class="rr-desc">Define which apps get published, enforce data policies, review security posture before deployment requests.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128200; Business Value &amp; Demand</p>
+          <p class="rr-desc">Prioritize app backlog by impact. Collect demand from BUs. Track usage metrics and value per app.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#129309; Stakeholder Updates</p>
+          <p class="rr-desc">Regular updates to leadership on platform health, adoption, and value delivered.</p>
+        </div>
+      </div>
+      <div class="rr-col it">
+        <div class="rr-header">IT Side — 2 FTEs</div>
+        <h4>Platform Engineers</h4>
+        <p class="rr-sub">Technical ownership — ensures everything runs, scales, and stays secure</p>
+        <div class="rr-item">
+          <p class="rr-title">&#9881; DevOps &amp; Infrastructure</p>
+          <p class="rr-desc">CI/CD pipelines, container orchestration, environment promotion (Dev &rarr; QA &rarr; Prod), uptime &amp; incident response.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128640; Product Management</p>
+          <p class="rr-desc">Deploy features, manage release cycles, version control, rollback. Coordinate with PS on feature requests.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128273; API &amp; System Integration</p>
+          <p class="rr-desc">Connect to Databricks, Power BI, SAP, Graph API. Manage secrets, certificates, and auth tokens securely.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128737; Security &amp; Access Control</p>
+          <p class="rr-desc">SSO config, RBAC policies, security reviews per app, audit logs, compliance evidence.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128218; Documentation &amp; Knowledge Base</p>
+          <p class="rr-desc">Platform docs, onboarding guides, troubleshooting runbooks for PS self-service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    We see this as a partnership between PS and IT — we want to get it right from the start.<br>
+    Looking forward to your guidance on our thought process and what we may be missing.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEA PSC — Digital Platform One-Pager v3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  :root {
+    --blue:#003DA5; --blue-light:#EFF6FF; --accent:#00A3E0;
+    --text:#1E293B; --text-light:#64748B; --border:#E2E8F0;
+    --green:#10B981; --gold:#F2A900; --red:#EF4444;
+    --orange:#F59E0B; --purple:#7C3AED;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);padding:0;}
+  .page{max-width:980px;margin:0 auto;padding:24px 36px;}
+
+  /* Header */
+  .header{border-bottom:3px solid var(--blue);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .header h1{font-size:18px;font-weight:800;color:var(--blue);}
+  .header .sub{font-size:11px;color:var(--text-light);margin-top:3px;}
+  .header .meta{font-size:10px;color:var(--text-light);text-align:right;}
+  .header .badge{display:inline-block;background:var(--blue);color:#fff;font-size:8px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:0.5px;text-transform:uppercase;margin-top:4px;}
+
+  /* Section */
+  .section{margin-bottom:16px;}
+  .section-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .section-num{width:20px;height:20px;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.3px;}
+
+  /* Problem flow */
+  .flow-container{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;}
+  .flow-box{padding:8px 14px;border-radius:8px;text-align:center;min-width:90px;}
+  .flow-box .fb-label{font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .flow-box .fb-value{font-size:11px;font-weight:800;margin-top:2px;}
+  .flow-arrow{font-size:14px;color:var(--text-light);}
+
+  /* Value bar */
+  .value-bar{display:flex;gap:10px;margin-top:6px;}
+  .value-item{flex:1;text-align:center;padding:10px 8px;border-radius:8px;background:#F0FDF4;border:1.5px solid rgba(16,185,129,0.25);}
+  .value-item .v-icon{font-size:20px;margin-bottom:2px;}
+  .value-item .v-title{font-size:10px;font-weight:700;color:#065F46;}
+  .value-item .v-desc{font-size:8px;color:var(--text-light);margin-top:2px;line-height:1.4;}
+
+  /* Case study cards */
+  .case-grid{display:flex;gap:12px;margin-top:6px;}
+  .case-card{flex:1;border-radius:10px;padding:12px;position:relative;overflow:hidden;}
+  .case-card.snd{background:linear-gradient(135deg,rgba(0,61,165,0.06),rgba(0,61,165,0.02));border:1.5px solid rgba(0,61,165,0.2);}
+  .case-card.it2{background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:1.5px solid rgba(124,58,237,0.2);}
+  .case-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:5px;}
+  .case-card.snd .case-badge{background:var(--blue);}
+  .case-card.it2 .case-badge{background:var(--purple);}
+  .case-card h4{font-size:11px;font-weight:700;margin-bottom:3px;}
+  .case-card .case-desc{font-size:9px;color:var(--text-light);line-height:1.5;margin-bottom:6px;}
+  .case-stat{display:flex;gap:6px;flex-wrap:wrap;}
+  .case-stat .stat{background:white;border-radius:5px;padding:4px 7px;border:1px solid var(--border);}
+  .case-stat .stat .s-val{font-size:11px;font-weight:800;color:var(--blue);}
+  .case-stat .stat .s-lbl{font-size:7px;color:var(--text-light);text-transform:uppercase;letter-spacing:0.3px;}
+  .case-card.it2 .case-stat .stat .s-val{color:var(--purple);}
+  .case-note{font-size:8px;color:var(--text-light);margin-top:6px;padding-top:5px;border-top:1px solid var(--border);line-height:1.5;}
+
+  /* Mini table in case card */
+  .case-table{width:100%;border-collapse:collapse;margin:6px 0;font-size:8px;}
+  .case-table th{background:var(--blue);color:#fff;padding:3px 5px;text-align:left;font-weight:600;}
+  .case-table td{padding:3px 5px;border-bottom:1px solid #E8ECF0;}
+  .case-table tr:nth-child(even) td{background:#F8FAFC;}
+  .case-table .positive{color:#059669;font-weight:700;}
+  .case-table .negative{color:#DC2626;font-weight:700;}
+  .case-table .total-row td{font-weight:700;background:#EFF6FF !important;border-top:2px solid var(--blue);}
+
+  /* Risk grid */
+  .risk-grid{display:flex;gap:12px;margin-top:6px;}
+  .risk-col{flex:1;padding:12px;border-radius:10px;}
+  .risk-col.gov{background:linear-gradient(135deg,rgba(239,68,68,0.06),rgba(239,68,68,0.02));border:1.5px solid rgba(239,68,68,0.25);}
+  .risk-col.cost{background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(245,158,11,0.02));border:1.5px solid rgba(245,158,11,0.25);}
+  .risk-icon{font-size:16px;margin-bottom:3px;}
+  .risk-col h4{font-size:10px;font-weight:700;margin-bottom:5px;}
+  .risk-col.gov h4{color:#DC2626;}
+  .risk-col.cost h4{color:#B45309;}
+  .risk-col ul{list-style:none;padding:0;margin:0;}
+  .risk-col ul li{font-size:9px;color:var(--text-light);line-height:1.5;padding:2px 0 2px 12px;position:relative;}
+  .risk-col ul li::before{content:'\2022';position:absolute;left:1px;font-weight:700;}
+  .risk-col.gov ul li::before{color:var(--red);}
+  .risk-col.cost ul li::before{color:var(--orange);}
+
+  /* Pipeline table */
+  .pipeline-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden;margin-top:6px;box-shadow:0 1px 8px rgba(0,0,0,0.05);}
+  .pipeline-table th{background:var(--blue);color:white;padding:7px 10px;font-size:9px;font-weight:600;text-align:left;text-transform:uppercase;letter-spacing:0.3px;}
+  .pipeline-table td{padding:6px 10px;font-size:9px;border-bottom:1px solid #E2E8F0;}
+  .pipeline-table tr:nth-child(even) td{background:#F8FAFC;}
+  .pipeline-table .status{display:inline-block;padding:1px 6px;border-radius:3px;font-size:7px;font-weight:700;text-transform:uppercase;}
+  .pipeline-table .status.live{background:#D1FAE5;color:#065F46;}
+  .pipeline-table .status.dev{background:#DBEAFE;color:#1E40AF;}
+  .pipeline-table .status.planned{background:#FEF3C7;color:#92400E;}
+
+  /* Proposal / Option cards */
+  .prop-intro{font-size:10px;color:var(--text-light);line-height:1.6;margin:5px 0 8px;}
+  .prop-confirmed{background:#D1FAE5;border:1.5px solid var(--green);border-radius:8px;padding:8px 12px;margin-bottom:10px;}
+  .prop-confirmed p{font-size:9px;line-height:1.5;}
+  .prop-confirmed .conf-badge{display:inline-block;background:var(--green);color:#fff;font-size:7px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;}
+  .option-grid{display:flex;gap:12px;margin-top:6px;}
+  .option-card{flex:1;border-radius:10px;padding:12px;position:relative;}
+  .option-card.o1{background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:2px solid rgba(124,58,237,0.25);}
+  .option-card.o2{background:linear-gradient(135deg,rgba(0,163,224,0.06),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);}
+  .option-badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:5px;}
+  .option-card.o1 .option-badge{background:var(--purple);}
+  .option-card.o2 .option-badge{background:var(--accent);}
+  .option-card h4{font-size:10px;font-weight:700;margin-bottom:2px;}
+  .option-card .option-sub{font-size:8px;color:var(--text-light);font-style:italic;margin-bottom:6px;}
+  .option-step{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+  .step-num{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;flex-shrink:0;}
+  .option-card.o1 .step-num{background:var(--purple);}
+  .option-card.o2 .step-num{background:var(--accent);}
+  .step-text{font-size:8px;line-height:1.4;color:var(--text);}
+  .option-bottom{margin-top:6px;padding:5px 6px;border-radius:5px;font-size:8px;font-weight:600;text-align:center;}
+  .option-card.o1 .option-bottom{background:rgba(124,58,237,0.08);color:#5B21B6;}
+  .option-card.o2 .option-bottom{background:rgba(0,163,224,0.08);color:#0369A1;}
+
+  /* R&R */
+  .rr-grid{display:flex;gap:12px;margin-top:6px;}
+  .rr-col{flex:1;padding:10px;border-radius:10px;}
+  .rr-col.ps{background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(16,185,129,0.02));border:2px solid rgba(16,185,129,0.25);}
+  .rr-col.it{background:linear-gradient(135deg,rgba(0,163,224,0.07),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);}
+  .rr-header{display:inline-block;padding:2px 8px;border-radius:5px;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#fff;margin-bottom:4px;}
+  .rr-col.ps .rr-header{background:var(--green);}
+  .rr-col.it .rr-header{background:var(--accent);}
+  .rr-col h4{font-size:10px;font-weight:700;margin-bottom:2px;}
+  .rr-col .rr-sub{font-size:8px;color:var(--text-light);margin-bottom:5px;font-style:italic;}
+  .rr-item{background:white;border-radius:5px;padding:4px 7px;margin-bottom:3px;}
+  .rr-item p.rr-title{font-size:8px;font-weight:700;margin-bottom:1px;}
+  .rr-col.ps .rr-item{border:1px solid #D1FAE5;}
+  .rr-col.ps .rr-item .rr-title{color:#059669;}
+  .rr-col.it .rr-item{border:1px solid #BAE6FD;}
+  .rr-col.it .rr-item .rr-title{color:#0284C7;}
+  .rr-item p.rr-desc{font-size:7px;color:var(--text-light);line-height:1.4;}
+
+  /* PS Team grid */
+  .team-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:center;}
+  .team-member{display:flex;flex-direction:column;align-items:center;width:90px;padding:8px 4px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);text-align:center;}
+  .team-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .team-bu{font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:2px;}
+  .team-name{font-size:8px;color:var(--text-light);line-height:1.3;}
+  .bu-phc .team-avatar{background:#0284C7;}  .bu-phc .team-bu{color:#0284C7;}
+  .bu-fab .team-avatar{background:#7C3AED;}  .bu-fab .team-bu{color:#7C3AED;}
+  .bu-shv .team-avatar{background:#0891B2;}  .bu-shv .team-bu{color:#0891B2;}
+  .bu-hair .team-avatar{background:#DB2777;}  .bu-hair .team-bu{color:#DB2777;}
+  .bu-fem .team-avatar{background:#E11D48;}  .bu-fem .team-bu{color:#E11D48;}
+  .bu-baby .team-avatar{background:#059669;}  .bu-baby .team-bu{color:#059669;}
+  .bu-pd .team-avatar{background:#D97706;}  .bu-pd .team-bu{color:#D97706;}
+  .bu-snc .team-avatar{background:#4F46E5;}  .bu-snc .team-bu{color:#4F46E5;}
+  .bu-dem .team-avatar{background:#0F766E;}  .bu-dem .team-bu{color:#0F766E;}
+
+  /* Footer */
+  .footer{margin-top:12px;padding-top:8px;border-top:1px solid var(--border);font-size:8px;color:var(--text-light);text-align:center;line-height:1.6;}
+
+  @media print{.page{padding:16px 24px;max-width:100%;} .section{margin-bottom:12px;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>MEA PSC — App Deployment Platform</h1>
+      <p class="sub">Updated proposal following IT alignment discussion</p>
+      <div class="badge">Confirmed with IT Director — OSS — AMA Planning</div>
+    </div>
+    <div class="meta">MEA Product Supply Center<br>May 2026 &middot; v3</div>
+  </div>
+
+  <!-- ═══════════ 1. THE PROBLEM ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <span class="section-title">The Problem</span>
+    </div>
+    <div class="flow-container">
+      <div class="flow-box" style="background:#FEE2E2;border:2px solid var(--red);">
+        <div class="fb-label" style="color:#DC2626;">High Dev / Publishing Cost</div>
+        <div class="fb-value" style="color:#991B1B;">Each App Needs<br><span style="font-size:9px;font-weight:600;">Its Own Infra, Security,<br>CI/CD &amp; Approvals</span></div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box" style="background:#FEF3C7;border:2px solid var(--orange);">
+        <div class="fb-label" style="color:#92400E;">Scattered Efforts</div>
+        <div class="fb-value" style="color:#78350F;">Apps on Laptops<br><span style="font-size:9px;font-weight:600;">No Governance,<br>No IT Oversight</span></div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box" style="background:#DBEAFE;border:2px dashed #3B82F6;">
+        <div class="fb-label" style="color:#1D4ED8;">What We Need</div>
+        <div class="fb-value" style="color:#1E3A5F;">Shared Platform<br><span style="font-size:9px;font-weight:600;">Set Up Once,<br>Every App Inherits</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:9px;color:var(--text-light);margin-top:3px;">PS teams across BUs are building high-value apps, but publishing each one is so costly and slow that most stay ungoverned on personal machines — creating data, security, and continuity risks.</p>
+  </div>
+
+  <!-- ═══════════ 2. VALUE ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <span class="section-title">Value Delivered</span>
+    </div>
+    <div class="value-bar">
+      <div class="value-item">
+        <div class="v-icon">&#128176;</div>
+        <div class="v-title">Cost Savings</div>
+        <div class="v-desc">Apps like SND simulation identify $1.6MM+ freight savings per study</div>
+      </div>
+      <div class="value-item">
+        <div class="v-icon">&#128737;</div>
+        <div class="v-title">Governance</div>
+        <div class="v-desc">Central access control, audit trails, and data policy compliance</div>
+      </div>
+      <div class="value-item">
+        <div class="v-icon">&#9889;</div>
+        <div class="v-title">Speed to Deploy</div>
+        <div class="v-desc">New apps go live in hours instead of months of one-off infra setup</div>
+      </div>
+      <div class="value-item">
+        <div class="v-icon">&#128101;</div>
+        <div class="v-title">Scale Across BUs</div>
+        <div class="v-desc">9 BU teams with active demand can share one governed platform</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 3. CASE STUDIES ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <span class="section-title">Case Studies</span>
+    </div>
+    <div class="case-grid">
+      <!-- SND Case Study -->
+      <div class="case-card snd">
+        <div class="case-badge">Case Study 1</div>
+        <h4>Supply Network Design (SND) — D180 vs 5395 Simulation</h4>
+        <p class="case-desc">Simulated shipping from D180 (Martinsburg) instead of 5395 (Shippensburg) to mixing centers. Uses median voucher cost per load per lane &times; load count. OC-specific costs use true lane/category median from allocated data.</p>
+        <table class="case-table">
+          <tr><th>Lane</th><th>Destination</th><th>Loads</th><th>5395 Cost</th><th>D180 Cost</th><th>&Delta;</th></tr>
+          <tr><td>D941</td><td>SE Fulfillment</td><td>1,338</td><td>$1.88M</td><td>$125K</td><td class="negative">&minus;$2.26M</td></tr>
+          <tr><td>B278</td><td>NE Mix Center</td><td>1,792</td><td>$1.65M</td><td>$169K</td><td class="negative">&minus;$1.52M</td></tr>
+          <tr><td>D488</td><td>Chicago Fulfill</td><td>1,483</td><td>$379K</td><td>$354K</td><td class="positive">+$1.44M</td></tr>
+          <tr class="total-row"><td colspan="5">Total Savings (all 9 lanes)</td><td class="negative">&minus;$1.61M</td></tr>
+        </table>
+        <div class="case-stat">
+          <div class="stat"><div class="s-val">&minus;$1.61M</div><div class="s-lbl">Total Savings</div></div>
+          <div class="stat"><div class="s-val">&minus;12.6%</div><div class="s-lbl">Cost Reduction</div></div>
+          <div class="stat"><div class="s-val">9 Lanes</div><div class="s-lbl">Scope</div></div>
+        </div>
+        <p class="case-note"><strong>Scope:</strong> SWH &rarr; Mixing Centers leg only. Plant &rarr; SWH and handling costs assumed equal. FY25/26 data (Jul 2025+). <strong>Status:</strong> Running on a personal laptop with no governance.</p>
+      </div>
+      <!-- InstaTrace Case Study -->
+      <div class="case-card it2">
+        <div class="case-badge">Case Study 2</div>
+        <h4>InstaTrace — Forward Batch Traceability</h4>
+        <p class="case-desc">Forward traceability from raw material to finished product. Visualizes the full production genealogy across 9 levels of manufacturing — every semi-finished and finished product a batch was used in.</p>
+        <div class="case-stat">
+          <div class="stat"><div class="s-val">9 Levels</div><div class="s-lbl">Genealogy Depth</div></div>
+          <div class="stat"><div class="s-val">Multi-Plant</div><div class="s-lbl">Cross-Site View</div></div>
+          <div class="stat"><div class="s-val">Threshold</div><div class="s-lbl">% Highlight</div></div>
+        </div>
+        <p class="case-desc" style="margin-top:6px;">
+          &#9679; Set a percentage threshold to instantly highlight high-contribution batches in amber — quickly identify critical dependencies.<br>
+          &#9679; Track batch usage across multiple manufacturing plants in a single view — no more switching between systems.<br>
+          &#9679; Visualize the complete production tree: raw material &rarr; semi-finished &rarr; finished product.
+        </p>
+        <p class="case-note"><strong>Status:</strong> Built by PS. Running locally with no central access. Needs to be published for cross-plant quality &amp; supply chain teams.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 4. RISKS ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <span class="section-title">Risks &amp; Governance Risks</span>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-col gov">
+        <div class="risk-icon">&#128737;</div>
+        <h4>Governance Risks</h4>
+        <ul>
+          <li>Apps handling sensitive data with <strong>no access control</strong> — anyone with the laptop can see everything</li>
+          <li><strong>No audit trail</strong> — if a data breach occurs, there is no log of who accessed what</li>
+          <li>Apps <strong>lost when employees leave</strong> — no source control, no handover, no documentation</li>
+          <li><strong>Shadow IT proliferation</strong> — PS teams build more ungoverned tools as demand grows</li>
+          <li>Non-compliance with <strong>P&amp;G data policies</strong> — potential audit findings</li>
+        </ul>
+      </div>
+      <div class="risk-col cost">
+        <div class="risk-icon">&#128176;</div>
+        <h4>Cost Risks</h4>
+        <ul>
+          <li><strong>Duplicate infrastructure spend</strong> — every app requests its own compute, storage, and security setup</li>
+          <li><strong>Rework cost</strong> — apps rebuilt from scratch when original developer leaves or laptop breaks</li>
+          <li>IT team spends time on <strong>one-off deployments</strong> instead of scalable solutions</li>
+          <li><strong>No visibility into total spend</strong> — costs hidden across BU budgets with no central tracking</li>
+          <li>Opportunity cost — valuable PS innovations <strong>never reach production</strong> due to publish friction</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 5. PROJECTS PIPELINE & VALUES ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <span class="section-title">Projects Pipeline &amp; Values</span>
+    </div>
+    <table class="pipeline-table">
+      <tr>
+        <th>Project</th>
+        <th>BU / Function</th>
+        <th>Value Area</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td><strong>SND Simulation</strong></td>
+        <td>Oral Care / SNC</td>
+        <td>Freight cost optimization — $1.61M identified</td>
+        <td><span class="status dev">In Dev</span></td>
+      </tr>
+      <tr>
+        <td><strong>InstaTrace</strong></td>
+        <td>Quality / Cross-BU</td>
+        <td>Forward batch traceability — risk mitigation</td>
+        <td><span class="status dev">In Dev</span></td>
+      </tr>
+      <tr>
+        <td><strong>OCNA Transport KPI</strong></td>
+        <td>Oral Care</td>
+        <td>Lane map, VFR, shipment tracking — 582 lanes</td>
+        <td><span class="status live">Live</span></td>
+      </tr>
+      <tr>
+        <td><strong>Quality Tracker</strong></td>
+        <td>Quality / Cross-BU</td>
+        <td>Incident tracking, CAPA workflow</td>
+        <td><span class="status dev">In Dev</span></td>
+      </tr>
+      <tr>
+        <td><strong>Material Stacking Analysis</strong></td>
+        <td>PD / Cross-BU</td>
+        <td>Pallet design savings — $621K identified</td>
+        <td><span class="status live">Live</span></td>
+      </tr>
+      <tr>
+        <td><strong>Demand Planning Tools</strong></td>
+        <td>Demand</td>
+        <td>Forecast accuracy &amp; automation</td>
+        <td><span class="status planned">Planned</span></td>
+      </tr>
+      <tr>
+        <td><strong>BU-Specific Analytics</strong></td>
+        <td>Fabric / Hair / Fem / Baby / Shave / PHC</td>
+        <td>Category-specific operational dashboards</td>
+        <td><span class="status planned">Planned</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ═══════════ 6. PROPOSAL ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">6</div>
+      <span class="section-title">Proposal — Funding &amp; IT Requirements</span>
+    </div>
+
+    <div class="prop-confirmed">
+      <div class="conf-badge">&#10003; Confirmed</div>
+      <p><strong>IT Director (OSS — AMA Planning) has confirmed</strong> the requirement we designed: <strong>2 IT people</strong> with Data Engineering, DevOps, and Product Management skills to own the platform. Both funding and resourcing options below are acceptable. PS side requirements remain unchanged.</p>
+    </div>
+
+    <p class="prop-intro"><strong>Bottom line:</strong> We need <strong>2 dedicated IT resources</strong> to build and operate the shared platform, plus the existing PS Digital Accelerator team to drive governance, training, and business value. Two decisions need to be made: <strong>how we fund</strong> the resources and <strong>how we source</strong> them.</p>
+
+    <!-- FUNDING OPTIONS -->
+    <p style="font-size:9px;font-weight:700;color:var(--blue);margin:8px 0 3px;text-transform:uppercase;letter-spacing:0.3px;">A. Funding Options</p>
+    <div class="option-grid">
+      <div class="option-card o1">
+        <div class="option-badge">Funding Option 1 — PSIF</div>
+        <h4>PSIF Fund (Arun)</h4>
+        <p class="option-sub">$350M fund for unattended planning — allocate a portion</p>
+        <div class="option-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Build a 2-year project pipeline</strong> — map all planned apps, BU owners, and projected value</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Create a master plan</strong> with timeline, milestones, and total value proposition</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Submit to Arun for PSIF allocation</strong> — funding covers the 2 IT resources + platform compute</div>
+        </div>
+        <div class="option-bottom">Requires: 2-Year Master Plan + Value Pipeline &rarr; PSIF Approval</div>
+      </div>
+      <div class="option-card o2">
+        <div class="option-badge">Funding Option 2 — Shared Cost Center</div>
+        <h4>Central BU Funding</h4>
+        <p class="option-sub">BUs that use the platform contribute proportionally</p>
+        <div class="option-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Set up a shared cost center</strong> — participating BUs agree on cost-sharing model</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Annual funding</strong> — covers the 2 IT resources + ~$20K/yr platform compute</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Usage-based allocation</strong> — each BU pays proportionally based on apps deployed</div>
+        </div>
+        <div class="option-bottom">Requires: BU Alignment + Cost Center Setup</div>
+      </div>
+    </div>
+
+    <!-- IT RESOURCING OPTIONS -->
+    <p style="font-size:9px;font-weight:700;color:var(--blue);margin:10px 0 3px;text-transform:uppercase;letter-spacing:0.3px;">B. IT Resourcing Options</p>
+    <div class="option-grid">
+      <div class="option-card" style="background:linear-gradient(135deg,rgba(0,163,224,0.06),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.25);">
+        <div class="option-badge" style="background:var(--accent);">IT Option 1 — Hire</div>
+        <h4>2 Full-Time P&amp;G Employees</h4>
+        <p class="option-sub">Dedicated headcount embedded in the platform team</p>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--accent);">&#10003;</div>
+          <div class="step-text"><strong>Data Engineer</strong> — pipelines, Databricks integration, data platform management</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--accent);">&#10003;</div>
+          <div class="step-text"><strong>DevOps / Product Manager</strong> — CI/CD, container orchestration, release management, security</div>
+        </div>
+        <div class="option-bottom" style="background:rgba(0,163,224,0.08);color:#0369A1;">Long-term continuity &middot; Full P&amp;G alignment &middot; Knowledge stays in-house</div>
+      </div>
+      <div class="option-card" style="background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:2px solid rgba(124,58,237,0.25);">
+        <div class="option-badge" style="background:var(--purple);">IT Option 2 — AI Factory</div>
+        <h4>2 Consultants from AI Factory</h4>
+        <p class="option-sub">External resources with existing platform expertise</p>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--purple);">&#10003;</div>
+          <div class="step-text"><strong>Data Engineer</strong> — same scope, sourced from AI Factory consultant pool</div>
+        </div>
+        <div class="option-step">
+          <div class="step-num" style="background:var(--purple);">&#10003;</div>
+          <div class="step-text"><strong>DevOps / Product Manager</strong> — same scope, leverages AI Factory's existing patterns &amp; tooling</div>
+        </div>
+        <div class="option-bottom" style="background:rgba(124,58,237,0.08);color:#5B21B6;">Faster ramp-up &middot; Proven playbook</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 7. ROLES & RESPONSIBILITIES ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">7</div>
+      <span class="section-title">Roles &amp; Responsibilities</span>
+    </div>
+    <div class="rr-grid">
+      <div class="rr-col ps">
+        <div class="rr-header">PS Side</div>
+        <h4>Digital Accelerator Team</h4>
+        <p class="rr-sub">Business value ownership — ensures every app delivers real impact</p>
+        <div class="rr-item">
+          <p class="rr-title">&#128176; Cost Monitoring &amp; Budget</p>
+          <p class="rr-desc">Track token consumption per app, set cost caps, monthly spend reviews, flag anomalies to leadership.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#127891; Training &amp; Best Practices</p>
+          <p class="rr-desc">Teach PS teams how to develop apps with AI tools. Run learning sessions, share templates &amp; starter kits.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128220; Governance &amp; Compliance</p>
+          <p class="rr-desc">Define which apps get published, enforce data policies, review security posture before deployment requests.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128200; Business Value &amp; Demand</p>
+          <p class="rr-desc">Prioritize app backlog by impact. Collect demand from BUs. Track usage metrics and value per app.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#129309; Stakeholder Updates</p>
+          <p class="rr-desc">Regular updates to leadership on platform health, adoption, and value delivered.</p>
+        </div>
+      </div>
+      <div class="rr-col it">
+        <div class="rr-header">IT Side — 2 FTEs</div>
+        <h4>Platform Engineers</h4>
+        <p class="rr-sub">Technical ownership — ensures everything runs, scales, and stays secure</p>
+        <div class="rr-item">
+          <p class="rr-title">&#9881; DevOps &amp; Infrastructure</p>
+          <p class="rr-desc">CI/CD pipelines, container orchestration, environment promotion (Dev &rarr; QA &rarr; Prod), uptime &amp; incident response.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128640; Product Management</p>
+          <p class="rr-desc">Deploy features, manage release cycles, version control, rollback. Coordinate with PS on feature requests.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128273; API &amp; System Integration</p>
+          <p class="rr-desc">Connect to Databricks, Power BI, SAP, Graph API. Manage secrets, certificates, and auth tokens securely.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128737; Security &amp; Access Control</p>
+          <p class="rr-desc">SSO config, RBAC policies, security reviews per app, audit logs, compliance evidence.</p>
+        </div>
+        <div class="rr-item">
+          <p class="rr-title">&#128218; Documentation &amp; Knowledge Base</p>
+          <p class="rr-desc">Platform docs, onboarding guides, troubleshooting runbooks for PS self-service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 8. PS TEAM ═══════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">8</div>
+      <span class="section-title">PS Team — BU Representatives</span>
+    </div>
+    <div class="team-grid">
+      <!-- PHC -->
+      <div class="team-member bu-phc">
+        <div class="team-avatar">PHC</div>
+        <div class="team-bu">PHC</div>
+        <div class="team-name">Mohamed Sabbah</div>
+      </div>
+      <!-- Fabric 1 -->
+      <div class="team-member bu-fab">
+        <div class="team-avatar">FC</div>
+        <div class="team-bu">Fabric</div>
+        <div class="team-name">Omar Sabbour</div>
+      </div>
+      <!-- Fabric 2 -->
+      <div class="team-member bu-fab">
+        <div class="team-avatar">FC</div>
+        <div class="team-bu">Fabric</div>
+        <div class="team-name">Hady</div>
+      </div>
+      <!-- Fabric 3 -->
+      <div class="team-member bu-fab">
+        <div class="team-avatar">FC</div>
+        <div class="team-bu">Fabric</div>
+        <div class="team-name">Shady Latif</div>
+      </div>
+      <!-- Shave -->
+      <div class="team-member bu-shv">
+        <div class="team-avatar">SH</div>
+        <div class="team-bu">Shave</div>
+        <div class="team-name">TBD</div>
+      </div>
+      <!-- Hair -->
+      <div class="team-member bu-hair">
+        <div class="team-avatar">HC</div>
+        <div class="team-bu">Hair</div>
+        <div class="team-name">TBD</div>
+      </div>
+      <!-- Fem Care -->
+      <div class="team-member bu-fem">
+        <div class="team-avatar">FM</div>
+        <div class="team-bu">Fem Care</div>
+        <div class="team-name">Omar Elshourbagy</div>
+      </div>
+      <!-- Baby Care 1 -->
+      <div class="team-member bu-baby">
+        <div class="team-avatar">BC</div>
+        <div class="team-bu">Baby Care</div>
+        <div class="team-name">Ahmed Elgebaly</div>
+      </div>
+      <!-- Baby Care 2 -->
+      <div class="team-member bu-baby">
+        <div class="team-avatar">BC</div>
+        <div class="team-bu">Baby Care</div>
+        <div class="team-name">Mohamed Osama</div>
+      </div>
+      <!-- PD 1 -->
+      <div class="team-member bu-pd">
+        <div class="team-avatar">PD</div>
+        <div class="team-bu">PD</div>
+        <div class="team-name">Marwan Helmy</div>
+      </div>
+      <!-- PD 2 -->
+      <div class="team-member bu-pd">
+        <div class="team-avatar">PD</div>
+        <div class="team-bu">PD</div>
+        <div class="team-name">Youssef Ebada</div>
+      </div>
+      <!-- SNC 1 -->
+      <div class="team-member bu-snc">
+        <div class="team-avatar">SN</div>
+        <div class="team-bu">SNC</div>
+        <div class="team-name">Mohsen</div>
+      </div>
+      <!-- SNC 2 -->
+      <div class="team-member bu-snc">
+        <div class="team-avatar">SN</div>
+        <div class="team-bu">SNC</div>
+        <div class="team-name">Hana</div>
+      </div>
+      <!-- Demand 1 -->
+      <div class="team-member bu-dem">
+        <div class="team-avatar">DM</div>
+        <div class="team-bu">Demand</div>
+        <div class="team-name">Saeed</div>
+      </div>
+      <!-- Demand 2 -->
+      <div class="team-member bu-dem">
+        <div class="team-avatar">DM</div>
+        <div class="team-bu">Demand</div>
+        <div class="team-name">Salma Sleem</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    IT requirement confirmed by IT Director (OSS — AMA Planning) &middot; Both funding &amp; resourcing options are viable &middot; Next step: decide funding + IT sourcing path and trigger accordingly.<br>
+    MEA Product Supply Center &middot; May 2026
+  </div>
+
+</div>
+</body>
+</html>

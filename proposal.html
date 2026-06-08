@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEA PSC Digital Platform — Leadership Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  :root {
+    --pg-blue:#003DA5; --pg-blue-dark:#002B75; --pg-blue-light:#1A5FCC;
+    --pg-accent:#00A3E0; --pg-gold:#F2A900; --pg-green:#10B981; --pg-red:#EF4444;
+    --pg-white:#FFFFFF; --pg-gray:#F4F6F9; --pg-text:#1E293B; --pg-text-light:#64748B;
+    --slide-transition:0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0F172A;color:var(--pg-text);overflow:hidden;height:100vh;width:100vw;}
+  .nav-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:10px 40px;background:rgba(0,61,165,0.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .nav-brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:17px;color:var(--pg-white);}
+  .nav-brand .pg-logo{width:40px;height:40px;border-radius:50%;background:var(--pg-white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--pg-blue);}
+  .nav-controls{display:flex;align-items:center;gap:12px;}
+  .nav-controls button{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;padding:7px 18px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s;font-family:inherit;}
+  .nav-controls button:hover{background:rgba(255,255,255,0.25);}
+  .nav-controls button:disabled{opacity:0.35;cursor:default;}
+  .slide-counter{color:rgba(255,255,255,0.8);font-size:13px;font-weight:500;min-width:70px;text-align:center;}
+  .slides-wrapper{position:fixed;top:0;left:0;width:100vw;height:100vh;}
+  .slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(60px);transition:opacity var(--slide-transition),transform var(--slide-transition);pointer-events:none;padding-top:62px;overflow-y:auto;}
+  .slide.active{opacity:1;transform:translateX(0);pointer-events:all;}
+  .slide.prev{opacity:0;transform:translateX(-60px);}
+  .slide-content{width:93%;max-width:1220px;padding:24px 48px;}
+  .title-slide{background:linear-gradient(135deg,#003DA5 0%,#001F5C 50%,#000D33 100%);text-align:center;color:white;}
+  .title-slide h1{font-size:50px;font-weight:900;letter-spacing:-1.5px;margin-bottom:14px;line-height:1.1;}
+  .title-slide .subtitle{font-size:21px;font-weight:300;opacity:0.85;margin-bottom:36px;}
+  .title-slide .meta{font-size:14px;opacity:0.6;margin-top:36px;}
+  .title-badge{display:inline-block;background:var(--pg-gold);color:#1a1a1a;padding:7px 22px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;}
+  .content-slide{background:var(--pg-white);}
+  .content-slide h2{font-size:30px;font-weight:800;color:var(--pg-blue);margin-bottom:4px;letter-spacing:-0.5px;}
+  .content-slide .slide-subtitle{font-size:14px;color:var(--pg-text-light);margin-bottom:20px;font-weight:400;}
+  .dark-slide{background:linear-gradient(135deg,#0F172A,#1E293B);color:white;}
+  .dark-slide h2{color:white;}
+  .dark-slide .slide-subtitle{color:rgba(255,255,255,0.6);}
+  .blue-slide{background:linear-gradient(135deg,#003DA5 0%,#001F5C 100%);color:white;}
+  .blue-slide h2{color:white;}
+  .blue-slide .slide-subtitle{color:rgba(255,255,255,0.7);}
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+  .card-grid.three{grid-template-columns:1fr 1fr 1fr;}
+  .card{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px;}
+  .card h3{font-size:13px;font-weight:700;margin-bottom:5px;color:var(--pg-text);}
+  .card p{font-size:11px;color:var(--pg-text-light);line-height:1.5;}
+  .dark-slide .card{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);}
+  .dark-slide .card h3{color:white;}
+  .dark-slide .card p{color:rgba(255,255,255,0.6);}
+  .styled-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:10px;overflow:hidden;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .styled-table th{background:var(--pg-blue);color:white;padding:10px 14px;font-size:11px;font-weight:600;text-align:left;text-transform:uppercase;letter-spacing:0.5px;}
+  .styled-table td{padding:10px 14px;font-size:12px;border-bottom:1px solid #E2E8F0;}
+  .styled-table tr:last-child td{border-bottom:none;}
+  .styled-table tr:nth-child(even) td{background:#F8FAFC;}
+  .styled-table .total td{font-weight:700;background:#EFF6FF !important;color:var(--pg-blue);}
+  .hbox{padding:12px 16px;border-radius:10px;margin-top:12px;}
+  .hbox.warn{background:#FEF3C7;border:2px solid #F59E0B;}
+  .hbox.info{background:#F0F9FF;border:1px solid #BAE6FD;}
+  .hbox.success{background:#F0FDF4;border:1px solid #BBF7D0;}
+  .hbox.danger{background:#FEF2F2;border:1px solid #FECACA;}
+  .hbox p{font-size:12px;line-height:1.5;}
+  .adoption-split{display:flex;gap:16px;margin:14px 0;}
+  .adoption-box{flex:1;padding:16px;border-radius:12px;}
+  .adoption-box.personal{background:#F0F9FF;border:2px solid #BAE6FD;}
+  .adoption-box.transform{background:#ECFDF5;border:2px solid #6EE7B7;}
+  .adoption-box .ab-icon{font-size:24px;margin-bottom:6px;}
+  .adoption-box h4{font-size:13px;font-weight:700;margin-bottom:5px;}
+  .adoption-box p{font-size:11px;color:var(--pg-text-light);line-height:1.4;}
+  .adoption-box ul{list-style:none;padding:0;margin-top:6px;}
+  .adoption-box ul li{font-size:10px;color:var(--pg-text-light);padding:2px 0 2px 12px;position:relative;}
+  .adoption-box ul li::before{content:'\2022';position:absolute;left:2px;font-weight:700;}
+  .adoption-box.personal ul li::before{color:var(--pg-accent);}
+  .adoption-box.transform ul li::before{color:var(--pg-green);}
+  .bottleneck-flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0;}
+  .flow-step{padding:12px 18px;border-radius:10px;text-align:center;}
+  .flow-step.resolved{background:#D1FAE5;border:2px solid #10B981;}
+  .flow-step.resolved .flow-label{color:#059669;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .flow-step.resolved .flow-value{color:#065F46;font-size:15px;font-weight:800;margin-top:2px;}
+  .flow-step.blocked{background:#FEE2E2;border:2px solid #EF4444;}
+  .flow-step.blocked .flow-label{color:#DC2626;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .flow-step.blocked .flow-value{color:#991B1B;font-size:15px;font-weight:800;margin-top:2px;}
+  .flow-step.target{background:#DBEAFE;border:2px solid #3B82F6;border-style:dashed;}
+  .flow-step.target .flow-label{color:#1D4ED8;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+  .flow-step.target .flow-value{color:#1E3A5F;font-size:15px;font-weight:800;margin-top:2px;}
+  .flow-arrow{font-size:18px;color:var(--pg-text-light);}
+  .org-diagram{display:flex;gap:24px;margin-top:14px;align-items:stretch;}
+  .org-pillar{flex:1;padding:18px;border-radius:12px;}
+  .org-pillar.it-pillar{background:linear-gradient(135deg,rgba(0,163,224,0.1),rgba(0,163,224,0.05));border:2px solid rgba(0,163,224,0.3);}
+  .org-pillar.ps-pillar{background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(16,185,129,0.05));border:2px solid rgba(16,185,129,0.3);}
+  .org-pillar-header{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding:4px 10px;border-radius:5px;display:inline-block;}
+  .it-pillar .org-pillar-header{background:var(--pg-accent);color:white;}
+  .ps-pillar .org-pillar-header{background:var(--pg-green);color:white;}
+  .org-pillar h3{font-size:15px;font-weight:800;margin-bottom:3px;}
+  .org-pillar .role-desc{font-size:11px;color:var(--pg-text-light);margin-bottom:10px;}
+  .org-pillar ul{list-style:none;padding:0;}
+  .org-pillar ul li{font-size:11px;padding:3px 0 3px 16px;position:relative;color:var(--pg-text-light);}
+  .org-pillar ul li::before{content:'\2192';position:absolute;left:0;font-weight:700;}
+  .it-pillar ul li::before{color:var(--pg-accent);}
+  .ps-pillar ul li::before{color:var(--pg-green);}
+  .org-connector{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--pg-text-light);min-width:24px;}
+  .transition-flow{display:flex;gap:0;margin-top:6px;align-items:stretch;}
+  .transition-phase{flex:1;padding:10px;text-align:center;position:relative;}
+  .transition-phase:not(:last-child)::after{content:'\2192';position:absolute;right:-7px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--pg-text-light);z-index:2;}
+  .transition-phase .tp-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;}
+  .transition-phase .tp-title{font-size:12px;font-weight:700;margin-bottom:2px;}
+  .transition-phase .tp-desc{font-size:9px;color:var(--pg-text-light);line-height:1.3;}
+  .cta-actions{display:flex;gap:18px;margin-top:28px;justify-content:center;}
+  .cta-box{background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:14px;padding:22px 28px;text-align:center;flex:1;max-width:260px;}
+  .cta-box .cta-number{font-size:34px;font-weight:900;color:var(--pg-gold);margin-bottom:6px;}
+  .cta-box .cta-label{font-size:13px;font-weight:500;color:rgba(255,255,255,0.8);}
+  .key-message{text-align:center;margin:20px 0;padding:18px;background:rgba(242,169,0,0.1);border:2px solid rgba(242,169,0,0.3);border-radius:12px;}
+  .key-message p{font-size:16px;font-weight:700;color:var(--pg-gold);line-height:1.4;}
+  .keyboard-hint{position:fixed;bottom:16px;right:36px;z-index:1000;font-size:11px;color:rgba(255,255,255,0.4);pointer-events:none;}
+
+  /* diagram styles */
+  .diagram-container{margin:20px 0;display:flex;gap:30px;}
+  .diagram-side{flex:1;position:relative;}
+  .diagram-label{text-align:center;font-size:12px;font-weight:700;padding:8px;border-radius:8px;margin-bottom:14px;}
+  .app-lane{display:flex;align-items:center;gap:6px;margin-bottom:8px;position:relative;}
+  .app-dot{width:70px;padding:5px 8px;border-radius:6px;font-size:9px;font-weight:600;text-align:center;flex-shrink:0;}
+  .pipe-step{padding:4px 8px;border-radius:4px;font-size:8px;font-weight:600;text-align:center;flex-shrink:0;}
+  .pipe-arrow{font-size:10px;color:#94A3B8;flex-shrink:0;}
+  .pipe-time{font-size:8px;font-weight:700;color:#991B1B;margin-left:4px;white-space:nowrap;}
+  .pipe-time.fast{color:#059669;}
+  .platform-box{border:3px solid var(--pg-green);border-radius:12px;padding:14px;margin:10px 0;background:rgba(16,185,129,0.04);}
+  .platform-box-header{text-align:center;font-size:10px;font-weight:700;color:var(--pg-green);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;}
+</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <div class="nav-brand"><div class="pg-logo">P&G</div>MEA PSC Digital Platform Proposal</div>
+  <div class="nav-controls">
+    <button onclick="prevSlide()" id="btnPrev" disabled>&#8592; Prev</button>
+    <span class="slide-counter" id="slideCounter">1 / 13</span>
+    <button onclick="nextSlide()" id="btnNext">Next &#8594;</button>
+  </div>
+</nav>
+
+<div class="slides-wrapper">
+
+  <!-- ══════ SLIDE 1: Title ══════ -->
+  <div class="slide title-slide active" data-slide="1">
+    <div class="slide-content">
+      <div class="title-badge">Proposal &mdash; FY27</div>
+      <h1>MEA PSC<br>Digital Platform</h1>
+      <p class="subtitle">Enabling Governed, Scalable App Deployment<br>for Product Supply Transformation</p>
+      <div style="margin-top:44px;">
+        <div style="display:inline-flex;gap:36px;align-items:center;opacity:0.7;font-size:13px;">
+          <span>Shared Platform</span><span>|</span><span>IT-Governed</span><span>|</span><span>Publish in Hours</span><span>|</span><span>Inside P&G Guardrails</span>
+        </div>
+      </div>
+      <p class="meta">MEA Product Supply Center &bull; May 2026</p>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 2: Where We Are Today ══════ -->
+  <div class="slide content-slide" data-slide="2">
+    <div class="slide-content">
+      <h2>Where We Are Today</h2>
+      <p class="slide-subtitle">AI is already integrated in our P&G environment — here's how it helps us</p>
+      <div class="adoption-split">
+        <div class="adoption-box personal">
+          <div class="ab-icon">&#128100;</div>
+          <h4>Personal Productivity — Everyone Benefits</h4>
+          <p>People at every band are already using AI as a personal assistant. The time saved behind daily activities is significant:</p>
+          <ul>
+            <li>Managing emails — drafting, summarizing, prioritizing inbox</li>
+            <li>Preparing for connects — building agendas, pulling talking points</li>
+            <li>Putting actions on teams — structuring follow-ups from meetings</li>
+            <li>Searching data across different websites &amp; internal portals</li>
+            <li>Running analysis &amp; optimization models on real data</li>
+          </ul>
+          <div style="margin-top:10px;padding:10px 12px;background:#DBEAFE;border-radius:8px;">
+            <p style="font-size:10px;color:#1E40AF;line-height:1.5;">
+              <strong>Real Example:</strong> In US Oral Care, we needed a T&amp;W study to decide supply network design — specifically where to open a new DC.
+              This study previously needed <strong>weeks to months</strong>. Instead, I pulled the data from Databricks, gave it to Claude,
+              asked it to run a sourcing simulation, and got the best sourcing city recommendation.
+              <strong>Result: ~$2MM savings</strong> behind this study — done in days instead of months.
+            </p>
+          </div>
+        </div>
+        <div class="adoption-box transform">
+          <div class="ab-icon">&#128640;</div>
+          <h4>Developers — The Barrier Is Gone</h4>
+          <p>The journey of software development has fundamentally changed:</p>
+          <ul>
+            <li>Previously, you needed Python, SQL, JavaScript — years of learning</li>
+            <li>~2 years ago, "vibe coding" emerged — AI helps you write code</li>
+            <li><strong>Now there is no more vibe coding. It's just English.</strong></li>
+            <li>You know English? You can be a developer. Period.</li>
+            <li>This is why tech companies are seeing the highest layoffs in history</li>
+          </ul>
+          <div style="margin-top:10px;padding:10px 12px;background:#D1FAE5;border-radius:8px;">
+            <p style="font-size:10px;color:#065F46;line-height:1.5;">
+              <strong>The shift:</strong> The person who has the <strong>business problem</strong> is now the key to success — not the developer.
+              We need people who can <strong>think transformation</strong>, not people who can write code.
+              That's why PS leaders building apps is a competitive advantage, not an anomaly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 3: The Problem ══════ -->
+  <div class="slide content-slide" data-slide="3">
+    <div class="slide-content">
+      <h2>The Problem</h2>
+      <p class="slide-subtitle">We develop in days. We still publish in weeks. This mismatch is killing transformation speed.</p>
+      <div style="margin-bottom:14px;">
+        <p style="font-size:13px;color:var(--pg-text);line-height:1.7;">
+          The current IT approach treats every application as a standalone project — separate infrastructure request, separate security review,
+          separate deployment, from scratch every time. This process takes <strong>weeks to months per app</strong>.
+          That was fine when we built 1-2 apps per year, each taking 6 months to develop.
+          But now we develop in <strong>days</strong>. The publishing speed hasn't changed at all.
+        </p>
+      </div>
+      <div class="bottleneck-flow">
+        <div class="flow-step resolved">
+          <div class="flow-label">Now</div>
+          <div class="flow-value">Development</div>
+          <div style="font-size:9px;color:#059669;margin-top:2px;">Days (AI-powered)</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step blocked">
+          <div class="flow-label">Still</div>
+          <div class="flow-value">Publishing</div>
+          <div style="font-size:9px;color:#DC2626;margin-top:2px;">Weeks/Months (same old process)</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step target">
+          <div class="flow-label">Target</div>
+          <div class="flow-value">Deploy in Hours</div>
+          <div style="font-size:9px;color:#1D4ED8;margin-top:2px;">Shared platform + security checks</div>
+        </div>
+      </div>
+      <div class="hbox danger">
+        <p style="font-size:12px;color:#991B1B;line-height:1.6;">
+          <strong>&#128690; Think of it like a bicycle.</strong> Development is the front wheel — now spinning at full speed.
+          Publishing is the back wheel — still moving at the old pace. If we don't accelerate the back wheel to match,
+          <strong>the whole bicycle drops.</strong> We are reacting too slowly. New ideas get built in days but sit on laptops for months waiting to be deployed.
+        </p>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:12px;">
+        <div class="card" style="flex:1;border-left:4px solid var(--pg-gold);">
+          <h3>Losing Momentum</h3>
+          <p>Every week an app sits on a laptop instead of serving users, we lose the value it was designed to deliver. Multiply that by 10+ apps and the accumulated delay directly slows down our transformation pace.</p>
+        </div>
+        <div class="card" style="flex:1;border-left:4px solid var(--pg-red);">
+          <h3>Losing Business Opportunities</h3>
+          <p>Supply network decisions, freight optimizations, real-time data insights — all ready but not deployed. Each delay is a missed opportunity to capture savings, improve service, or react faster to market changes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 4: The Solution ══════ -->
+  <div class="slide content-slide" data-slide="4">
+    <div class="slide-content">
+      <h2>The Solution</h2>
+      <p class="slide-subtitle">A shared platform where we publish quickly — with proper security and governance</p>
+      <div style="text-align:center;margin:16px 0;">
+        <p style="font-size:16px;font-weight:700;color:var(--pg-blue);line-height:1.5;">
+          Instead of publishing app-by-app through the full IT cycle,<br>
+          we set up <strong>one shared platform</strong> that all apps deploy to.
+        </p>
+      </div>
+      <div style="display:flex;gap:16px;margin:16px 0;">
+        <div style="flex:1;padding:20px;background:rgba(239,68,68,0.06);border:2px solid rgba(239,68,68,0.2);border-radius:12px;">
+          <p style="font-size:10px;font-weight:700;color:var(--pg-red);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Current: App-by-App</p>
+          <ul style="font-size:11px;color:var(--pg-text-light);padding-left:14px;line-height:1.7;">
+            <li>Each app: separate infra request</li>
+            <li>Each app: separate security review</li>
+            <li>Each app: separate deployment pipeline</li>
+            <li>Each app: separate cost tracking</li>
+            <li>Result: weeks/months per app</li>
+          </ul>
+        </div>
+        <div style="display:flex;align-items:center;font-size:24px;color:var(--pg-text-light);">&rarr;</div>
+        <div style="flex:1;padding:20px;background:rgba(16,185,129,0.06);border:2px solid rgba(16,185,129,0.2);border-radius:12px;">
+          <p style="font-size:10px;font-weight:700;color:var(--pg-green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Proposed: Shared Platform</p>
+          <ul style="font-size:11px;color:var(--pg-text-light);padding-left:14px;line-height:1.7;">
+            <li>Platform infra: set up once, used by all</li>
+            <li>Security baseline: pre-approved, inherited</li>
+            <li>App-level security: quick check per app</li>
+            <li>One deployment pipeline: push &rarr; live</li>
+            <li>Result: <strong>develop in days, publish in hours</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card" style="border-left:4px solid var(--pg-accent);">
+          <h3>&#128274; Security: App-Level Checks</h3>
+          <p>Each app still goes through its own security review before publishing — but against a <strong>pre-approved baseline</strong>, not from scratch. The platform handles auth (SSO), access control (RBAC), and network security. App owners validate business logic and data access.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--pg-gold);">
+          <h3>&#128373; Governance: Platform Owner Controls All</h3>
+          <p>The platform owner has <strong>full governance over all data</strong> on any app published on this server. Cost tracking, token budgets, usage monitoring, and the ability to shut down any app that violates policies — all centralized.</p>
+        </div>
+      </div>
+      <div class="hbox warn">
+        <p style="font-size:12px;color:#92400E;text-align:center;">
+          <strong>This is not about skipping security.</strong> It's about not repeating the full infrastructure cycle from scratch for every single app.
+          Platform-level security once + app-level checks per deployment = fast AND governed.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 5: Visual Diagram ══════ -->
+  <div class="slide content-slide" data-slide="5">
+    <div class="slide-content">
+      <h2>Publishing: App-by-App vs. Shared Platform</h2>
+      <p class="slide-subtitle">Visual comparison — why platform thinking changes everything</p>
+      <div class="diagram-container">
+        <!-- LEFT: App-by-App -->
+        <div class="diagram-side">
+          <div class="diagram-label" style="background:#FEE2E2;color:#991B1B;">&#10006; Current: App-by-App Publishing</div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 1</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Deploy</div>
+            <div class="pipe-time">~8 weeks</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 2</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Deploy</div>
+            <div class="pipe-time">~8 weeks</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 3</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Deploy</div>
+            <div class="pipe-time">~8 weeks</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 4</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Deploy</div>
+            <div class="pipe-time">~8 weeks</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 5</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Deploy</div>
+            <div class="pipe-time">~8 weeks</div>
+          </div>
+          <div style="text-align:center;margin-top:12px;padding:8px;background:#FEE2E2;border-radius:6px;">
+            <p style="font-size:10px;color:#991B1B;font-weight:700;">5 apps &times; 8 weeks each = 40 weeks of process work</p>
+            <p style="font-size:9px;color:#991B1B;">Every step duplicated. Every cost repeated. No reuse.</p>
+          </div>
+        </div>
+        <!-- RIGHT: Shared Platform -->
+        <div class="diagram-side">
+          <div class="diagram-label" style="background:#D1FAE5;color:#065F46;">&#10004; Proposed: Shared Platform Publishing</div>
+          <div class="platform-box">
+            <div class="platform-box-header">&#9881; Shared Platform (Set up once)</div>
+            <div style="display:flex;gap:6px;justify-content:center;margin-bottom:8px;">
+              <div class="pipe-step" style="background:#FEF3C7;color:#92400E;">Infra &#10004;</div>
+              <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;">Security Baseline &#10004;</div>
+              <div class="pipe-step" style="background:#E0E7FF;color:#3730A3;">CI/CD Pipeline &#10004;</div>
+              <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">Monitoring &#10004;</div>
+            </div>
+            <p style="font-size:9px;color:var(--pg-text-light);text-align:center;">Done once &mdash; inherited by every app</p>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 1</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;font-size:7px;">App Check</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+            <div class="pipe-time fast">~Hours</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 2</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;font-size:7px;">App Check</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+            <div class="pipe-time fast">~Hours</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 3</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;font-size:7px;">App Check</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+            <div class="pipe-time fast">~Hours</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 4</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;font-size:7px;">App Check</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+            <div class="pipe-time fast">~Hours</div>
+          </div>
+          <div class="app-lane">
+            <div class="app-dot" style="background:#DBEAFE;color:#1E40AF;">App 5</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#FCE7F3;color:#9D174D;font-size:7px;">App Check</div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-step" style="background:#D1FAE5;color:#065F46;">&#10004; Live</div>
+            <div class="pipe-time fast">~Hours</div>
+          </div>
+          <div style="text-align:center;margin-top:12px;padding:8px;background:#D1FAE5;border-radius:6px;">
+            <p style="font-size:10px;color:#065F46;font-weight:700;">5 apps &times; hours each = days of process work</p>
+            <p style="font-size:9px;color:#065F46;">Platform set up once. Every new app inherits everything.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hbox info">
+        <p style="font-size:12px;color:var(--pg-text);text-align:center;">
+          <strong>Same security. Same governance. 40x faster.</strong> The difference isn't cutting corners — it's eliminating duplication.
+          Each app still gets reviewed. The platform just ensures they don't each start from zero.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 6: How to Enable ══════ -->
+  <div class="slide content-slide" data-slide="6">
+    <div class="slide-content">
+      <h2>How to Enable This Platform</h2>
+      <p class="slide-subtitle">No shortcuts exist — we researched every option for 3 months across P&G</p>
+      <div class="hbox danger" style="margin-bottom:16px;">
+        <p style="font-size:13px;color:#991B1B;text-align:center;line-height:1.6;">
+          We spent <strong>3 months</strong> benchmarking every team across P&G that has attempted this — different regions, different business units,
+          different approaches. We explored every shortcut. <strong>None exist.</strong><br>
+          Every team that succeeded followed the same model. Every team that tried to skip steps had to restart or failed entirely.
+          The pattern is consistent: there is one way to do this right.
+        </p>
+      </div>
+      <div style="text-align:center;margin:20px 0;">
+        <p style="font-size:18px;font-weight:800;color:var(--pg-blue);margin-bottom:12px;">We need to do it the right way.</p>
+        <p style="font-size:14px;color:var(--pg-text-light);line-height:1.6;">And &ldquo;the right way&rdquo; has a clear definition — it's two things:</p>
+      </div>
+      <div style="display:flex;gap:20px;margin:20px 0;">
+        <div style="flex:1;padding:28px 24px;background:linear-gradient(135deg,rgba(0,163,224,0.08),rgba(0,163,224,0.03));border:2px solid rgba(0,163,224,0.3);border-radius:14px;text-align:center;">
+          <div style="font-size:36px;margin-bottom:8px;">&#9881;</div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--pg-accent);margin-bottom:6px;">The Right Stack Design</h3>
+          <p style="font-size:12px;color:var(--pg-text-light);line-height:1.5;">
+            The right hosting platform, the right CI/CD pipeline, the right security model, the right cost controls.
+            A technology architecture that is designed once, battle-tested, and then reused by every single app deployed on it.
+            No custom infra per app. No one-off configurations. One stack that serves all.
+          </p>
+          <p style="font-size:10px;font-weight:600;color:var(--pg-accent);margin-top:10px;">&rarr; Next slide</p>
+        </div>
+        <div style="flex:1;padding:28px 24px;background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(16,185,129,0.03));border:2px solid rgba(16,185,129,0.3);border-radius:14px;text-align:center;">
+          <div style="font-size:36px;margin-bottom:8px;">&#128101;</div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--pg-green);margin-bottom:6px;">The Right Org Design</h3>
+          <p style="font-size:12px;color:var(--pg-text-light);line-height:1.5;">
+            The right people in the right roles — dedicated IT resources with the right skills
+            (Data Engineering, DevOps, Product Owner), a PS digital accelerator team embedded in the business,
+            clear ownership boundaries, and a proven transition model that we've already used before with RPAs.
+          </p>
+          <p style="font-size:10px;font-weight:600;color:var(--pg-green);margin-top:10px;">&rarr; Slide after</p>
+        </div>
+      </div>
+      <div class="hbox warn">
+        <p style="font-size:12px;color:#92400E;text-align:center;">
+          <strong>There is no version of this that works without both.</strong> A great stack with no one to run it fails. Great people with no proper stack fail.
+          We need both — and after 3 months of research, we know exactly what both look like.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 7: Stack Design ══════ -->
+  <div class="slide content-slide" data-slide="7">
+    <div class="slide-content">
+      <h2>Stack Design: AI Factory</h2>
+      <p class="slide-subtitle">P&G's platform to develop, deploy, and operate AI-integrated applications — aifactory.pg.com</p>
+      <div class="hbox info" style="margin-bottom:14px;">
+        <p style="font-size:11px;color:var(--pg-text);line-height:1.6;">
+          <strong>What is AI Factory?</strong> To transform into an AI-First company, P&G built a platform to develop, deploy, and operate
+          algorithms integrated into every business decision. AI Factory provides the processes, technology, services, and organization
+          to deploy hundreds of business-critical algorithms at scale. It lets you focus on your model's core logic
+          instead of the thousands of lines needed for infrastructure, governance, and scaling. Its tool-agnostic templates
+          insulate projects from the fast pace of change in the AI technology landscape.
+        </p>
+      </div>
+      <p style="font-size:13px;font-weight:700;color:var(--pg-blue);margin-bottom:10px;">We use AI Factory services to enable the right tech stack + GitHub licenses for the team</p>
+      <div style="background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:18px;margin-bottom:14px;">
+        <div style="text-align:center;padding:8px;background:var(--pg-blue);color:white;border-radius:8px;margin-bottom:12px;font-weight:700;font-size:14px;">
+          AI Factory Services — What We Get
+          <span style="font-size:10px;font-weight:400;opacity:0.8;display:block;margin-top:2px;">Pre-configured infra, CI/CD, auth, monitoring, auto-scaling, app templates</span>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-bottom:12px;">
+          <div style="padding:10px 22px;border-radius:8px;text-align:center;font-weight:700;font-size:12px;background:#FEF3C7;color:#92400E;border:2px solid #F59E0B;"><strong>DEV</strong><div style="font-size:9px;margin-top:1px;">Build &amp; Iterate</div></div>
+          <div style="display:flex;align-items:center;font-size:16px;color:var(--pg-text-light);">&rarr;</div>
+          <div style="padding:10px 22px;border-radius:8px;text-align:center;font-weight:700;font-size:12px;background:#DBEAFE;color:#1E40AF;border:2px solid #3B82F6;"><strong>QA</strong><div style="font-size:9px;margin-top:1px;">Test &amp; Validate</div></div>
+          <div style="display:flex;align-items:center;font-size:16px;color:var(--pg-text-light);">&rarr;</div>
+          <div style="padding:10px 22px;border-radius:8px;text-align:center;font-weight:700;font-size:12px;background:#D1FAE5;color:#065F46;border:2px solid #10B981;"><strong>PROD</strong><div style="font-size:9px;margin-top:1px;">Live (200+ Users)</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="background:white;border:1px solid #E2E8F0;border-radius:8px;padding:10px;">
+            <p style="font-size:10px;font-weight:700;color:var(--pg-blue);margin-bottom:4px;">Frameworks</p>
+            <p style="font-size:10px;color:var(--pg-text-light);">Streamlit/Dash (data viz) &bull; Chainlit (chatbots) &bull; React (custom UI)</p>
+          </div>
+          <div style="background:white;border:1px solid #E2E8F0;border-radius:8px;padding:10px;">
+            <p style="font-size:10px;font-weight:700;color:var(--pg-blue);margin-bottom:4px;">Integrations</p>
+            <p style="font-size:10px;color:var(--pg-text-light);">Azure &bull; Databricks &bull; Power BI &bull; LLM APIs (GPT, Claude)</p>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:13px;font-weight:700;color:var(--pg-blue);margin-bottom:8px;">Cost Elements (4 Components)</p>
+      <table class="styled-table">
+        <thead><tr><th>Component</th><th>Cost</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Cloud Provisioning (AI Provisioner)</td><td>~$100/month</td><td>Cloud resources for app hosting</td></tr>
+          <tr><td>GenAI Platform Fixed Cost</td><td>~$11K/year</td><td>Our share of centralized GenAI platform</td></tr>
+          <tr><td>GenAI Token Consumption</td><td>$1-100/month</td><td>Variable based on model usage per app</td></tr>
+          <tr><td>GitHub Licenses</td><td>$100/month/user</td><td>Per developer — code hosting &amp; CI/CD</td></tr>
+          <tr class="total"><td><strong>Total Platform Cost</strong></td><td colspan="2"><strong>~$15K/year</strong> (excluding IT headcount)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 8: Organization Design ══════ -->
+  <div class="slide content-slide" data-slide="8">
+    <div class="slide-content">
+      <h2>Organization Design</h2>
+      <p class="slide-subtitle">The right people in the right roles — IT side and PS side</p>
+      <div class="org-diagram">
+        <div class="org-pillar it-pillar">
+          <span class="org-pillar-header">IT Side — 2 People</span>
+          <h3>Platform Engineers</h3>
+          <p class="role-desc">Skills: Data Engineering, DevOps, Product Owner</p>
+          <ul>
+            <li>AI Factory setup &amp; AI Provisioner config</li>
+            <li>Manage Dev &rarr; QA &rarr; Prod pipeline</li>
+            <li>Security reviews &amp; compliance per app</li>
+            <li>Cost monitoring &amp; token budget governance</li>
+            <li>GitHub admin &amp; CI/CD management</li>
+            <li>Incident response &amp; platform uptime</li>
+          </ul>
+          <div style="margin-top:10px;padding:8px 10px;background:rgba(0,163,224,0.1);border-radius:6px;">
+            <p style="font-size:9px;color:var(--pg-text);line-height:1.5;">
+              <strong>3 Options:</strong><br>
+              &#10004; <strong>Option A (Recommended): Hire 2 IT people</strong> — most cost-effective long-term<br>
+              &#10006; Option B: Use AIF consultants — $12-15K/month each (expensive)<br>
+              &#10006; Option C: External vendors — variable cost, harder to control
+            </p>
+          </div>
+        </div>
+        <div class="org-connector">&#10231;</div>
+        <div class="org-pillar ps-pillar">
+          <span class="org-pillar-header">PS Side</span>
+          <h3>MEA Digital Accelerators</h3>
+          <p class="role-desc">Year 1: Horizontal participation &bull; Year 2: Dedicated role</p>
+          <ul>
+            <li>Build apps using Claude + VS Code</li>
+            <li>Choose right framework per use case</li>
+            <li>Business logic &amp; app prototyping</li>
+            <li>Documentation &amp; learning sessions</li>
+            <li>Product lifecycle ownership</li>
+            <li>Usage tracking &amp; value reporting</li>
+          </ul>
+          <div style="margin-top:10px;padding:8px 10px;background:rgba(16,185,129,0.1);border-radius:6px;">
+            <p style="font-size:9px;color:var(--pg-text);line-height:1.5;">
+              <strong>Year 1:</strong> Horizontal participation — like AI HPN or AI Pillar. Closely monitored by senior leadership.<br>
+              <strong>Year 2:</strong> Becomes a dedicated role — someone to manage requests, learnings, and best practices across PS.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:10px 16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;">
+        <p style="font-size:10px;font-weight:700;color:var(--pg-blue);margin-bottom:4px;">Transition Model (Same Approach We Used with RPAs)</p>
+        <div class="transition-flow">
+          <div class="transition-phase" style="background:#DBEAFE;border-radius:8px;">
+            <div class="tp-label" style="color:var(--pg-blue);">Year 1-2</div>
+            <div class="tp-title">IT &amp; PS Led</div>
+            <div class="tp-desc">Joint ownership from day one, IT handles infra, PS drives adoption</div>
+          </div>
+          <div class="transition-phase" style="background:#E0E7FF;border-radius:8px;">
+            <div class="tp-label" style="color:#4338CA;">Year 2-3</div>
+            <div class="tp-title">PS Leading, IT Oversight</div>
+            <div class="tp-desc">PS drives platform usage, IT provides guardrails &amp; support</div>
+          </div>
+          <div class="transition-phase" style="background:#D1FAE5;border-radius:8px;">
+            <div class="tp-label" style="color:#059669;">Year 3+</div>
+            <div class="tp-title">Mainly PS</div>
+            <div class="tp-desc">PS fully owns, IT advisory role only</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 9: Roles & Responsibilities ══════ -->
+  <div class="slide content-slide" data-slide="9">
+    <div class="slide-content">
+      <h2>Roles &amp; Responsibilities</h2>
+      <p class="slide-subtitle">Clear ownership boundaries — who does what, and how they work together</p>
+      <div style="display:flex;gap:20px;margin-top:10px;">
+        <!-- PS Pillar -->
+        <div style="flex:1;padding:18px;background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(16,185,129,0.02));border:2px solid rgba(16,185,129,0.3);border-radius:14px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="background:var(--pg-green);color:white;padding:4px 12px;border-radius:6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">PS Pillar</div>
+            <span style="font-size:12px;font-weight:700;color:var(--pg-text);">Digital Accelerator Leader &amp; Team</span>
+          </div>
+          <p style="font-size:10px;color:var(--pg-text-light);margin-bottom:10px;font-style:italic;">Owns the platform from a business value perspective — ensures every app delivers real impact</p>
+          <div style="display:grid;gap:6px;">
+            <div style="background:white;border:1px solid #D1FAE5;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#059669;margin-bottom:2px;">&#128176; Cost Monitoring &amp; Budget Management</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Track token consumption per app, set cost caps, review monthly spend, flag anomalies early. Own the cost dashboard and report to leadership quarterly.</p>
+            </div>
+            <div style="background:white;border:1px solid #D1FAE5;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#059669;margin-bottom:2px;">&#127891; Training &amp; Best Practices</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Teach PS people how to develop apps using AI tools (Claude, VS Code). Run learning sessions, share best practices, create templates and starter kits for common use cases.</p>
+            </div>
+            <div style="background:white;border:1px solid #D1FAE5;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#059669;margin-bottom:2px;">&#128220; Governance &amp; Compliance</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Define which apps get published, enforce data policies, review app security posture before deployment requests, ensure compliance with P&amp;G standards.</p>
+            </div>
+            <div style="background:white;border:1px solid #D1FAE5;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#059669;margin-bottom:2px;">&#128200; Business Value &amp; Demand Management</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Prioritize app backlog based on business impact. Collect demand from PHC, Fabric, Fem, PD, Hair, SA SMO, EG SMO. Track usage metrics and value delivered per app.</p>
+            </div>
+            <div style="background:white;border:1px solid #D1FAE5;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#059669;margin-bottom:2px;">&#129309; Stakeholder Communication</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Regular updates to senior leadership on platform health, adoption rates, value delivered. Be the single point of contact between business teams and the platform.</p>
+            </div>
+          </div>
+        </div>
+        <!-- IT Resources -->
+        <div style="flex:1;padding:18px;background:linear-gradient(135deg,rgba(0,163,224,0.08),rgba(0,163,224,0.02));border:2px solid rgba(0,163,224,0.3);border-radius:14px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="background:var(--pg-accent);color:white;padding:4px 12px;border-radius:6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">IT Resources</div>
+            <span style="font-size:12px;font-weight:700;color:var(--pg-text);">2 Platform Engineers</span>
+          </div>
+          <p style="font-size:10px;color:var(--pg-text-light);margin-bottom:10px;font-style:italic;">Owns the platform from a technical perspective — ensures everything runs, scales, and stays secure</p>
+          <div style="display:grid;gap:6px;">
+            <div style="background:white;border:1px solid #BAE6FD;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#0284C7;margin-bottom:2px;">&#9881; DevOps &amp; Infrastructure</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Manage CI/CD pipelines, container orchestration, environment promotion (Dev &rarr; QA &rarr; Prod). Handle scaling, uptime monitoring, incident response, and platform health.</p>
+            </div>
+            <div style="background:white;border:1px solid #BAE6FD;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#0284C7;margin-bottom:2px;">&#128640; Product Management &amp; Feature Deployment</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Deploy new features on the platform, manage release cycles, version control, rollback procedures. Coordinate with PS on feature requests and prioritization.</p>
+            </div>
+            <div style="background:white;border:1px solid #BAE6FD;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#0284C7;margin-bottom:2px;">&#128273; API Setup &amp; System Integration</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Set up API keys and connections to standard P&amp;G systems (Databricks, Power BI, SAP, Graph API). Manage secrets, certificates, and authentication tokens securely.</p>
+            </div>
+            <div style="background:white;border:1px solid #BAE6FD;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#0284C7;margin-bottom:2px;">&#128737; Security &amp; Access Control</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Manage SSO configuration, RBAC policies, network security rules. Run security reviews per app before production deployment. Maintain audit logs and compliance evidence.</p>
+            </div>
+            <div style="background:white;border:1px solid #BAE6FD;border-radius:8px;padding:8px 10px;">
+              <p style="font-size:10px;font-weight:700;color:#0284C7;margin-bottom:2px;">&#128218; Documentation &amp; Knowledge Base</p>
+              <p style="font-size:9px;color:var(--pg-text-light);line-height:1.4;">Maintain platform documentation, onboarding guides for new builders, troubleshooting runbooks. Ensure PS team can self-serve for common tasks without IT dependency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 10: Investment ══════ -->
+  <div class="slide content-slide" data-slide="10">
+    <div class="slide-content">
+      <h2>Total Investment Required</h2>
+      <p class="slide-subtitle">Platform cost + people investment — full transparency</p>
+      <table class="styled-table">
+        <thead><tr><th>Cost Element</th><th>Annual Cost</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="font-weight:700;background:#EFF6FF !important;color:var(--pg-blue);font-size:11px;">PLATFORM COSTS (from AI Factory)</td></tr>
+          <tr><td>Cloud Provisioning</td><td>~$1.2K/year</td><td>$100/month — hosting, compute, storage</td></tr>
+          <tr><td>GenAI Platform Fixed Cost</td><td>~$11K/year</td><td>Our share of the centralized platform</td></tr>
+          <tr><td>GenAI Token Consumption</td><td>~$1.2K/year</td><td>Variable — depends on usage per app</td></tr>
+          <tr><td>GitHub Licenses (5 users)</td><td>~$6K/year</td><td>$100/month/user — 2 IT + 3 PS builders</td></tr>
+          <tr class="total"><td><strong>Platform Subtotal</strong></td><td><strong>~$15K/year</strong></td><td></td></tr>
+          <tr><td colspan="3" style="font-weight:700;background:#F0F9FF !important;color:var(--pg-accent);font-size:11px;">PEOPLE INVESTMENT</td></tr>
+          <tr><td>2 IT Resources (Band 2)</td><td>Standard headcount</td><td>Data Engineering + DevOps — hire or reallocate</td></tr>
+          <tr><td>PS Digital Accelerators</td><td>Existing headcount</td><td>Year 1: horizontal pillar. Year 2: dedicated role</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;display:flex;gap:12px;">
+        <div class="hbox success" style="flex:1;margin-top:0;">
+          <p style="font-size:11px;color:#065F46;"><strong>Platform Economics:</strong></p>
+          <ul style="font-size:10px;color:var(--pg-text-light);padding-left:14px;line-height:1.7;margin-top:4px;">
+            <li>$15K/year serves 1 app or 20 apps — same cost</li>
+            <li>App development itself = $0 (built with AI)</li>
+            <li>Marginal cost per new app is near zero</li>
+          </ul>
+        </div>
+        <div class="hbox info" style="flex:1;margin-top:0;">
+          <p style="font-size:11px;color:var(--pg-text);"><strong>If We Use AIF Consultants Instead:</strong></p>
+          <ul style="font-size:10px;color:var(--pg-text-light);padding-left:14px;line-height:1.7;margin-top:4px;">
+            <li>$12-15K/month per consultant</li>
+            <li>2 consultants = $288-360K/year</li>
+            <li>20x more expensive than hiring</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hbox warn" style="margin-top:12px;">
+        <p style="font-size:12px;color:#92400E;text-align:center;">
+          <strong>$15K/year for a platform serving 200+ users with unlimited apps.</strong> The real investment is 2 IT headcount — everything else is pocket change at this scale.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 11: Token Cost Governance ══════ -->
+  <div class="slide content-slide" data-slide="11">
+    <div class="slide-content">
+      <h2>Why Cost Governance Matters Now</h2>
+      <p class="slide-subtitle">AI token prices are changing fast — and AI runs on energy. We need control early.</p>
+      <div style="display:flex;gap:16px;">
+        <div style="flex:1;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-blue);margin-bottom:8px;">Token Price Multipliers Are Shifting</p>
+          <p style="font-size:11px;color:var(--pg-text-light);margin-bottom:8px;">P&G's internal token pricing is being updated across all models. Many are increasing <strong>3x to 9x</strong>:</p>
+          <table style="width:100%;border-collapse:collapse;font-size:10px;border-radius:8px;overflow:hidden;">
+            <tr style="background:#1E293B;color:white;"><td style="padding:5px 8px;font-weight:600;">Model</td><td style="padding:5px 8px;text-align:center;font-weight:600;">Current</td><td style="padding:5px 8px;text-align:center;font-weight:600;">New</td><td style="padding:5px 8px;text-align:center;font-weight:600;">Change</td></tr>
+            <tr style="background:#FEF2F2;"><td style="padding:4px 8px;">Claude Opus 4.6</td><td style="padding:4px 8px;text-align:center;">3x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;font-weight:700;">27x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;">+800%</td></tr>
+            <tr><td style="padding:4px 8px;">Claude Sonnet 4.6</td><td style="padding:4px 8px;text-align:center;">1x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;font-weight:700;">9x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;">+800%</td></tr>
+            <tr style="background:#FEF2F2;"><td style="padding:4px 8px;">Claude Sonnet 4.5</td><td style="padding:4px 8px;text-align:center;">1x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;font-weight:700;">6x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;">+500%</td></tr>
+            <tr><td style="padding:4px 8px;">GPT-5.1 / Codex</td><td style="padding:4px 8px;text-align:center;">1x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;font-weight:700;">3x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;">+200%</td></tr>
+            <tr style="background:#FEF2F2;"><td style="padding:4px 8px;">Gemini 3 / 3.1 Pro</td><td style="padding:4px 8px;text-align:center;">1x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;font-weight:700;">6x</td><td style="padding:4px 8px;text-align:center;color:#DC2626;">+500%</td></tr>
+            <tr style="background:#F0FDF4;"><td style="padding:4px 8px;">Claude Sonnet 4 / Gemini 2.5 Pro</td><td style="padding:4px 8px;text-align:center;">1x</td><td style="padding:4px 8px;text-align:center;color:#059669;font-weight:700;">1x</td><td style="padding:4px 8px;text-align:center;color:#059669;">No change</td></tr>
+            <tr><td style="padding:4px 8px;">GPT-4o / Haiku 4.5 / Flash 3</td><td style="padding:4px 8px;text-align:center;">0-0.33x</td><td style="padding:4px 8px;text-align:center;color:#059669;font-weight:700;">0.33x</td><td style="padding:4px 8px;text-align:center;color:#059669;">Minimal</td></tr>
+          </table>
+        </div>
+        <div style="flex:1;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-blue);margin-bottom:8px;">AI Runs on Energy — Costs Will Keep Changing</p>
+          <p style="font-size:11px;color:var(--pg-text-light);line-height:1.6;margin-bottom:10px;">
+            Every AI model call consumes compute — and compute consumes electricity. As models get more powerful, their energy footprint grows exponentially.
+            AI companies are building new data centers and power plants just to keep up with demand.
+            <strong>The cost of running AI will be more controlled and more expensive over time</strong> — not less.
+          </p>
+          <div style="padding:12px;background:#FEF2F2;border:2px solid #FECACA;border-radius:8px;">
+            <p style="font-size:11px;color:#991B1B;font-weight:700;margin-bottom:6px;">We need someone to:</p>
+            <ul style="font-size:10px;color:#991B1B;padding-left:14px;line-height:1.7;">
+              <li><strong>Monitor</strong> token usage &amp; cost per app continuously</li>
+              <li><strong>Decide</strong> which model each use case should run on</li>
+              <li><strong>Train</strong> builders on cost-efficient model selection</li>
+              <li><strong>Set caps</strong> before costs spiral — not after</li>
+            </ul>
+          </div>
+          <div class="hbox warn" style="margin-top:8px;">
+            <p style="font-size:11px;color:#92400E;font-weight:600;text-align:center;">
+              Get control now while costs are low.<br>Not later when they're not.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 12: Anticipated Concerns ══════ -->
+  <div class="slide dark-slide" data-slide="12">
+    <div class="slide-content">
+      <h2>Anticipated Concerns</h2>
+      <p class="slide-subtitle">Questions leadership may raise — and how we address each one</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-gold);margin-bottom:6px;">"What if costs spiral out of control?"</p>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;">PS Pillar monitors costs daily and sets hard caps per app. IT enforces limits at platform level. Monthly cost reviews with leadership. Any app can be shut down instantly. We start small and scale only when value is proven.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-gold);margin-bottom:6px;">"What about data security?"</p>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;">All within P&amp;G network. IT manages SSO, RBAC, and network security. AI Factory&rsquo;s security baseline is pre-approved by GIS. Each app gets its own security review before publishing. Platform owner has governance over all data on every app.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-gold);margin-bottom:6px;">"Is there real demand for this?"</p>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;">Active demand from <strong>PHC, Fabric Care, Fem Care, PD, Hair Care, SA SMO, and EG SMO</strong>. Teams have use cases ready and are waiting for this decision to move forward. This is not speculative — it&rsquo;s demand-driven.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-gold);margin-bottom:6px;">"Can we hire the right IT talent?"</p>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;">Data Engineering &amp; DevOps are well-defined Band 2 roles with clear job descriptions. If hiring takes time, AIF consultants ($12-15K/mo) can bridge the gap. Either way, we start with documented role definitions and knowledge transfer plans from day one.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-gold);margin-bottom:6px;">"What if AI technology changes rapidly?"</p>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;">AI Factory&rsquo;s tool-agnostic templates are designed to insulate from technology shifts. The platform abstracts the deployment layer — when models change, apps keep running. Having a dedicated team ensures we adapt quickly rather than being caught off guard.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">
+          <p style="font-size:12px;font-weight:700;color:var(--pg-gold);margin-bottom:6px;">"How do we prevent shadow IT / ungoverned apps?"</p>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;">The platform is the governed path — and it&rsquo;s easier and faster than going alone. PS Pillar reviews every app before deployment request. No app goes live without both PS business approval and IT security review. This makes the right way also the easiest way.</p>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px 20px;background:rgba(242,169,0,0.1);border:2px solid rgba(242,169,0,0.25);border-radius:10px;text-align:center;">
+        <p style="font-size:13px;font-weight:600;color:var(--pg-gold);line-height:1.5;">
+          Every concern has a clear answer because we&rsquo;ve spent 3 months benchmarking teams across P&amp;G<br>
+          who already faced — and solved — these same questions.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 13: What Happens If We Don't Act ══════ -->
+  <div class="slide dark-slide" data-slide="13">
+    <div class="slide-content" style="text-align:center;">
+      <h2 style="font-size:32px;margin-bottom:14px;">What Happens If We Don't Act</h2>
+      <p class="slide-subtitle" style="font-size:14px;">The cost of inaction is higher than the cost of action</p>
+      <div style="display:flex;gap:20px;margin:24px 0;text-align:left;">
+        <div style="flex:1;padding:20px;background:rgba(239,68,68,0.1);border:2px solid rgba(239,68,68,0.3);border-radius:12px;">
+          <p style="font-size:12px;font-weight:700;color:#FCA5A5;margin-bottom:10px;">&#9888; If We Do Nothing</p>
+          <ul style="font-size:11px;color:rgba(255,255,255,0.7);padding-left:14px;line-height:1.8;">
+            <li>Apps stay on laptops — no value delivered to users</li>
+            <li>Business opportunities keep slipping — savings not captured</li>
+            <li>AI costs grow unmonitored — no governance in place</li>
+            <li>Token prices increase 3x-9x with no one managing allocation</li>
+            <li>Other P&G sites move ahead while MEA PSC falls behind</li>
+            <li>The transformation window closes as AI matures and the bar rises</li>
+            <li>We keep the bicycle with one wheel spinning — and eventually fall</li>
+          </ul>
+        </div>
+        <div style="flex:1;padding:20px;background:rgba(16,185,129,0.1);border:2px solid rgba(16,185,129,0.3);border-radius:12px;">
+          <p style="font-size:12px;font-weight:700;color:#6EE7B7;margin-bottom:10px;">&#10004; If We Act Now</p>
+          <ul style="font-size:11px;color:rgba(255,255,255,0.7);padding-left:14px;line-height:1.8;">
+            <li>Apps deployed to 200+ users — value realized immediately</li>
+            <li>PHC, Fabric, Fem, PD, Hair, SA SMO, EG SMO all activated</li>
+            <li>Cost governance established before prices surge</li>
+            <li>Builders are retained and energized — culture scales</li>
+            <li>MEA PSC becomes a reference site for digital transformation</li>
+            <li>$15K/year platform investment with massive upside</li>
+            <li>Both wheels spinning — the bicycle moves fast and stable</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding:16px 24px;background:rgba(242,169,0,0.1);border:2px solid rgba(242,169,0,0.3);border-radius:12px;margin-top:10px;">
+        <p style="font-size:14px;font-weight:700;color:var(--pg-gold);line-height:1.5;">
+          The tools exist. The builders exist. The apps exist. The demand exists.<br>
+          The only thing missing is the platform to put them together —<br>
+          and the decision to do it.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SLIDE 14: The Ask ══════ -->
+  <div class="slide blue-slide" data-slide="14">
+    <div class="slide-content" style="text-align:center;">
+      <h2 style="font-size:36px;margin-bottom:10px;">The Ask</h2>
+      <p class="slide-subtitle" style="font-size:15px;">Three decisions to unlock this capability for MEA PSC</p>
+      <div class="cta-actions">
+        <div class="cta-box">
+          <div class="cta-number">1</div>
+          <div class="cta-label"><strong>Approve</strong><br>~$15K/year<br>platform investment</div>
+        </div>
+        <div class="cta-box">
+          <div class="cta-number">2</div>
+          <div class="cta-label"><strong>Hire</strong><br>2 IT resources<br>(Data Eng + DevOps)</div>
+        </div>
+        <div class="cta-box">
+          <div class="cta-number">3</div>
+          <div class="cta-label"><strong>Endorse</strong><br>Digital Accelerators<br>as horizontal pillar Y1</div>
+        </div>
+      </div>
+      <div class="key-message" style="margin-top:28px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3);">
+        <p style="color:white;font-size:16px;">
+          $15K/year. 2 IT people. A PS pillar.<br>
+          <span style="font-size:13px;opacity:0.8;font-weight:400;">Both wheels of the bicycle spinning at the same speed.</span>
+        </p>
+      </div>
+      <div style="margin-top:20px;text-align:left;max-width:680px;margin-left:auto;margin-right:auto;">
+        <p style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.8;">
+          &bull; 3 months benchmarking — no shortcuts, doing it the right way<br>
+          &bull; Same transition model we used with RPAs (IT &amp; PS Led &rarr; PS Leading &rarr; Mainly PS)<br>
+          &bull; AI development = zero cost. Platform = $15K/year<br>
+          &bull; Platform scales: cost of 20 apps &asymp; cost of 1 app<br>
+          &bull; Token cost governance established before prices surge 3x-9x<br>
+          &bull; Active demand from PHC, Fabric, Fem, PD, Hair, SA SMO, EG SMO<br>
+          &bull; All inside P&G guardrails, all governed, all tracked
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="keyboard-hint">Use &larr; &rarr; arrow keys to navigate</div>
+<script>
+  let current=1;
+  const total=document.querySelectorAll('.slide').length;
+  function showSlide(n){
+    document.querySelectorAll('.slide').forEach((s,i)=>{
+      s.classList.remove('active','prev');
+      if(i+1===n)s.classList.add('active');
+      else if(i+1<n)s.classList.add('prev');
+    });
+    document.getElementById('slideCounter').textContent=n+' / '+total;
+    document.getElementById('btnPrev').disabled=(n===1);
+    document.getElementById('btnNext').disabled=(n===total);
+  }
+  function nextSlide(){if(current<total){current++;showSlide(current);}}
+  function prevSlide(){if(current>1){current--;showSlide(current);}}
+  document.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextSlide();}
+    if(e.key==='ArrowLeft'){e.preventDefault();prevSlide();}
+  });
+  showSlide(1);
+</script>
+</body>
+</html>
